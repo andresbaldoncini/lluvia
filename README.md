@@ -1,4 +1,4 @@
-# Pronóstico por modelos
+# Diez Pronósticos
 
 Una página, `index.html`, sin server, con cuatro vistas para una localidad:
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pronóstico por modelos</title>
+<title>Diez Pronósticos</title>
 <meta name="theme-color" content="#173a54">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
@@ -208,7 +208,7 @@ function load(){stamp={};show()}
 function show(){
   save();$("nav").hidden=$("main").hidden=!place;$("empty").hidden=!!place;document.documentElement.dataset.t=theme;document.documentElement.dataset.tab=tab;$("theme").textContent=theme=="dark"?"Modo claro":"Modo oscuro";
   bar();controls();$("f").hidden=!!place&&!fopen;
-  if(!place){$("h").textContent="Pronóstico por modelos";return}
+  if(!place){$("h").textContent="Diez Pronósticos";return}
   $("h").textContent="Pronóstico para "+place[0];
   for(const [t,b,p] of[["d","td","pd"],["14","t14","p14"],["m","tm","pm"],["p","tp","pp"]]){$(b).setAttribute("aria-selected",tab==t);$(p).hidden=tab!=t}
   const k=tab=="14"?"14":"h";
