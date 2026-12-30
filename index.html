@@ -683,4 +683,6 @@ $("theme").onclick=()=>{theme=theme=="dark"?"light":"dark";show()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&place&&Date.now()-(stamp[tab=="14"?"14":"h"]||0)>3600000){stamp={};show()}});
 addEventListener("resize",()=>place&&redraw());load();
 </script>
+<!-- Contador de visitas: siempre manda la misma ruta, nunca los lugares ni la parte del link después de # -->
+<script data-goatcounter="https://andresbaldoncini.goatcounter.com/count" data-goatcounter-settings='{"path":"/lluvia/"}' async src="https://gc.zgo.at/count.js"></script>
 </body></html>
