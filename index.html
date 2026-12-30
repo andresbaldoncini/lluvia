@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 th,td{padding:9px 3px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:400;color:var(--soft)}
 th:first-child,td:first-child{text-align:left}td i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
 .win{margin:22px 0 4px}.win h3{font-size:18px;margin:0}.wh{display:flex;align-items:center;justify-content:space-between;gap:12px}#wv{display:flex;flex:none}#wv button{position:relative;width:28px;min-height:24px;height:24px;padding:0;background:none;border-color:var(--line);color:var(--soft);border-radius:0 6px 6px 0;margin-left:-1px}#wv button::after{content:"";position:absolute;inset:-10px -10px -10px 0}#wv button:first-child::after{inset:-10px 0 -10px -10px}#wv button:first-child{border-radius:6px 0 0 6px}#wv button[aria-pressed=true]{background:var(--chip);border-color:var(--ctlb);color:var(--ink);z-index:1}#wv svg{width:14px;margin:auto;fill:none;stroke:currentColor}
-#wtxt{font-size:20px;font-weight:600;line-height:1.3;margin:4px 0 8px}#wwhy{margin:8px 0 0;font-size:15px}
+#wtxt{font-size:20px;font-weight:600;line-height:1.3;margin:4px 0 8px}#wwhy{margin:8px 0 0;font-size:15px}#wdew{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:var(--sr);font-size:15px}
 details.inv{margin:26px 0 0;padding:0}.inv>summary{padding:13px}.inv>summary small{display:block;color:var(--soft);font-size:14px;margin-left:1.1em}.inv[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}.inv>:not(summary){margin-left:12px;margin-right:12px}.inv details{margin-bottom:12px}
 #ib{display:flex;align-items:center;gap:7px;min-height:36px;padding:0;border:0;background:none;color:var(--link);font-size:15px}#ib svg{width:19px;height:19px}#inote{margin-top:2px;margin-bottom:4px;padding:10px 12px;border-radius:8px;background:var(--iv0);font-size:15px}
 .ir{margin:10px 0 0}.ir p{margin:0 0 5px;font-size:16px}.inv svg[data-k]{height:44px}#iwhy{margin-top:10px;margin-bottom:12px;font-size:15px}details .tx{padding:0 13px 6px;font-size:14px}details .tx p{margin:0 0 9px}
@@ -134,7 +134,7 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <div class="win"><div class="wh"><h3>Ventana de aplicación</h3><div id="wv" role="group" aria-label="Tipo de gráfico">
 <button type="button" data-v="b" aria-label="Barras"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M4 15V9M10 15V2M16 15V6" stroke-width="4"/></svg></button><button type="button" data-v="l" aria-label="Línea"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 13C6 13 6 3 10 3S14 10 19 8" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div><div id="wtxt"></div><svg id="ws" role="img" aria-label="Ventana de aplicación hora por hora"></svg>
 <p class="key"><span><i style="background:var(--ok)"></i>Buena</span><span><i style="background:var(--mid)"></i>Regular</span><span><i style="background:var(--no)"></i>No aplicar</span></p>
-<p id="wwhy"></p>
+<p id="wwhy"></p><p id="wdew" hidden></p>
 <details><summary>Cambiar mis límites</summary><div class="lim" id="lim"></div></details></div>
 <div class="cmp" style="margin-top:26px"><label for="cmp">Comparar con</label><select id="cmp"></select></div><p id="ctxt" hidden></p>
 <div id="hcs"></div>
@@ -482,7 +482,7 @@ function draw14(){
 const COMP=["N","NE","E","SE","S","SO","O","NO"],comp=a=>a==null?"":COMP[Math.round(a/45)%8];
 const vdir=ps=>{let x=0,y=0,n=0;for(const[s,a]of ps)if(s!=null&&a!=null){x+=s*Math.sin(a*Math.PI/180);y+=s*Math.cos(a*Math.PI/180);n++}return n&&Math.hypot(x,y)>.01?(Math.atan2(x,y)*180/Math.PI+360)%360:null};
 const HC=[
- {t:"Temperatura",k:"temperature_2m",c:"--hot",u:"°",f:n0},
+ {t:"Temperatura y punto de rocío",k:"temperature_2m",c:"--hot",u:"°",f:n0,dew:1,note:"Línea azul cortada: punto de rocío. Donde está pintado, el rocío es probable: el aire casi llega a esa temperatura y hay poco viento."},
  {t:"Lluvia por hora",k:"precipitation",c:"--rain",u:" mm",f:n1,rain:1,min:2,note:"Barra llena: promedio de los modelos. Barra clara: el modelo que más da."},
  {t:"Viento",k:"wind_speed_10m",c:"--gust",u:" km/h",f:n0,wind:1,min:20,note:"Línea de puntos: ráfagas. Flechas: hacia dónde sopla."},
  {t:"Humedad relativa",k:"relative_humidity_2m",c:"--cold",u:"%",f:n0,pct:1},
@@ -500,6 +500,12 @@ wdir=(S,D)=>{const n=H.filter(m=>isE(m.id)).length;return S.map((v,m)=>[v==null?
 const HL=32,HR=8,med=a=>Q(a,.5),mx=a=>Math.max(...a),mn=a=>Math.min(...a),sum=a=>a.reduce((x,y)=>x+y,0);
 // Delta T = temperatura − bulbo húmedo (Stull, 2011).
 const deltaT=(t,h)=>t==null||h==null?null:t-(t*Math.atan(.151977*Math.sqrt(h+8.313659))+Math.atan(t+h)-Math.atan(h-1.676331)+.00391838*h**1.5*Math.atan(.023101*h)-4.686035);
+// Punto de rocío (Magnus): sale de la temperatura y la humedad de cada modelo.
+const dew=(t,h)=>{if(t==null||h==null)return null;const g=Math.log(Math.max(1,h)/100)+17.625*t/(243.04+t);return 243.04*g/(17.625-g)};
+// Rocío probable: aire a menos de 2° de su punto de rocío, viento de hasta 10 km/h y entre la puesta del sol y 3 h después de la salida.
+function rocio(i){const o=TL[i];if(!o||o.sp==null||o.W==null)return false;
+  const h=i%24+.5,n=solar(fmt(H[0].d.time[0]+Math.floor(i/24)*DAY+43200,{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),place[1]).N/2,noon=12+(-45-place[2])/15;
+  return o.sp<2&&o.W<=10&&(h<noon-n+3||h>noon+n)}
 // Una entrada por hora para los 15 días: medianas, lluvia y nivel de la ventana (0 buena, 1 regular, 2 no).
 const rnd=(v,k=1)=>v==null?null:Math.round(v*k)/k; // se compara el mismo número que se muestra
 function nivel(o){
@@ -518,7 +524,7 @@ function buildTL(){
     const T=g("temperature_2m",i),R=g("relative_humidity_2m",i),W=g("wind_speed_10m",i),D=g("wind_direction_10m",i);
     // Modelos con al menos 0,2 mm entre esta hora y las siguientes "dry" horas.
     const wet=H.map(m=>m.d.precipitation.slice(i+1,i+2+LIM.dry)).map(a=>a.length&&a.every(v=>v!=null)?a.some(v=>v>=.2):null);
-    const o={T:wmed(T),R:wmed(R),W:rnd(wmed(W)),G:rnd(wmed(g("wind_gusts_10m",i))),A:vdir(wdir(W,D)),DT:rnd(wmed(T.map((t,m)=>deltaT(t,R[m]))),10),P:wavg(g("precipitation",i+1)),wet:wavg(wet)};
+    const o={T:wmed(T),R:wmed(R),W:rnd(wmed(W)),G:rnd(wmed(g("wind_gusts_10m",i))),A:vdir(wdir(W,D)),DT:rnd(wmed(T.map((t,m)=>deltaT(t,R[m]))),10),P:wavg(g("precipitation",i+1)),wet:wavg(wet),Td:wmed(T.map((t,m)=>dew(t,R[m]))),sp:wmed(T.map((t,m)=>{const d=dew(t,R[m]);return d==null?null:t-d}))};
     return nivel(o)});
 }
 const d1=v=>v==null?"s/d":v.toFixed(1).replace(".",",");
@@ -559,6 +565,10 @@ function drawWin(d0){
   e.setAttribute("viewBox",`0 0 ${W} ${top+80}`);e.style.height=top+80+"px";e.innerHTML=o;
   const d=day[hr],v=!d?"":[...d.why].sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("; ");
   $("wwhy").innerHTML=!d||d.lvl==null?"":`<b>${cap(hourName(d0))}: ${LN[d.lvl].toLowerCase()}.</b> ${d.lvl?cap(v)+".":`Viento ${n0(d.W)} km/h, ráfagas ${n0(d.G)}, Delta T ${d1(d.DT)}, sin lluvia.`}`;
+}
+function drawDew(d0){
+  const now=d0==0?new Date().getHours():0,L=Array.from({length:sp},(_,k)=>{const a=Array.from({length:24},(_,h)=>[h,rocio((d0+k)*24+h)]).filter(x=>x[0]+k*24>=now),t=join(runs(a,true).map(x=>`de ${x[0]} a ${x[1]} h`));return t&&(sp>1?`${dayName(d0+k)} `:"")+t}).filter(Boolean);
+  $("wdew").hidden=!L.length;$("wdew").innerHTML=`<b>Hoja mojada por rocío:</b> probable ${L.join("; ")}.`;
 }
 const IN=["bajo","medio","alto"],IC=["--iv0","--iv1","--iv2"];
 function drawInv(d0){
@@ -609,6 +619,7 @@ function drawSheet(){
   $("sheet").innerHTML=`<table><tbody><tr><th class="mn">${name}</th>${days.map(d=>`<th class="dh n" colspan="${C.filter(c=>Math.floor(c.i/24)==d).length}"><span>${fmt(t0+d*DAY+43200,{weekday:"short",day:"numeric"}).replace(/[.,]/g,"")}</span></th>`).join("")}</tr>`
    +row("Hora",c=>cell(c,c.i%24))
    +grad("Temp. °C",c=>c.o.T,v=>wg(WG.t,v),n0)
+   +grad("Rocío °C",c=>c.o.Td,v=>wg(WG.t,v),n0)
    +grad("Lluvia mm",c=>c.P,v=>v==null?null:[115,115,255,v<.05?0:Math.min(1,.18+v/9*.82)],v=>v<.05?"":n1(v))
    +grad("Viento km/h",c=>c.o.W,v=>v==null?null:wg(WG.w,v/1.852),n0)
    +grad("Ráfaga",c=>c.G,v=>v==null?null:wg(WG.w,v/1.852),n0)
@@ -629,7 +640,7 @@ function drawDay(){
     V.dt=V.temperature_2m.map((a,m)=>a.map((t,h)=>deltaT(t,V.relative_humidity_2m[m][h])));return V};
   const V=dayV(start);if(cmp==d0)cmp=-1;$("cmp").parentElement.hidden=sp>1;const V2=cmp<0||sp>1?null:dayV(H[0].d.time[0]+cmp*DAY);
   $("cmp").innerHTML=`<option value="-1">Ningún día</option>`+Array.from({length:15},(_,i)=>i==d0?"":`<option value="${i}"${i==cmp?" selected":""}>${dayName(i)[0].toUpperCase()+dayName(i).slice(1)}</option>`).join("");
-  drawWin(d0);drawInv(d0);
+  drawWin(d0);drawDew(d0);drawInv(d0);
   const fullOf=(V,k,f,a=0,b=N)=>{const e=[];return tag(V[k].map((x,m)=>[x.slice(a,b),m]).filter(([x,m])=>x.every(v=>v!=null)&&e.push(isE(H[m].id))).map(([x])=>f(x)),e)},full=(k,f)=>fullOf(V,k,f);
   const tx=full("temperature_2m",mx),ti=full("temperature_2m",mn),// Hoy cuenta solo desde esta hora, igual que la pestaña Lluvia.
   nowH=Math.floor((Date.now()/1000-H[0].d.time[0])/3600),today=d0==0&&nowH>0&&nowH<24,ra=fullOf(V,"precipitation",sum,today?nowH:0,24),gu=full("wind_gusts_10m",mx),wi=full("wind_speed_10m",mx),hx=full("relative_humidity_2m",mx),hn=full("relative_humidity_2m",mn);
@@ -653,12 +664,13 @@ function drawDay(){
   HC.forEach((c,ci)=>{
     const e=$("hs"+ci),W=Math.max(300,e.clientWidth||356),top=sp>1?24:8,bot=c.wind?46:24,Ht=(c.rain?170:200)+(c.wind?22:0)+(sp>1?16:0),X=h=>HL+h/N*(W-HL-HR);
     e.setAttribute("viewBox",`0 0 ${W} ${Ht}`);e.style.height=Ht+"px";
-    const S=V[c.k],M=at(c.k),G=c.wind?at("wind_gusts_10m"):[],M2=!V2?[]:c.rain?Array.from({length:24},(_,h)=>{return wavg(V2[c.k].map(x=>x[h]))}):atOf(V2,c.k),vals=[...S.flat(),...G,...M2].filter(v=>v!=null),R2=M2[hr]==null?"":`<small>${dayName(cmp)}: ${c.f(M2[hr])}${c.u}</small>`;
+    const S=V[c.k],M=at(c.k),G=c.wind?at("wind_gusts_10m"):[],M2=!V2?[]:c.rain?Array.from({length:24},(_,h)=>{return wavg(V2[c.k].map(x=>x[h]))}):atOf(V2,c.k),DW=c.dew?Array.from({length:N+1},(_,h)=>TL[d0*24+h]?.Td??null):[],vals=[...S.flat(),...G,...M2,...DW].filter(v=>v!=null),R2=M2[hr]==null?"":`<small>${dayName(cmp)}: ${c.f(M2[hr])}${c.u}</small>`;
     $("hv"+ci).textContent="";if(!vals.length){e.innerHTML=`<text x="${W/2}" y="${Ht/2}" text-anchor="middle" fill="var(--soft)">Ningún modelo llega a este día</text>`;return}
     let lo=0,hi=Math.max(c.min||0,...vals),st;
     if(c.pct){hi=100;st=25}else if(c.k=="temperature_2m"){st=5;lo=Math.floor((mn(vals)-1)/5)*5;hi=Math.ceil((hi+1)/5)*5}else{st=[.5,1,2,5,10,20,50].find(x=>hi/x<=5)||100;hi=Math.ceil(hi/st)*st}
     const Y=v=>Ht-bot-(v-lo)/(hi-lo)*(Ht-top-bot),path=a=>{let d="",on=0;a.forEach((v,h)=>{if(v==null){on=0;return}d+=(on?"L":"M")+X(h).toFixed(1)+" "+Y(v).toFixed(1);on=1});return d};
     let o=nights.map(([a,b])=>`<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="${Ht-top-bot}" fill="var(--night)"/>`).join("");
+    if(c.dew)for(const[a,b]of runs(Array.from({length:N},(_,h)=>[h,rocio(d0*24+h)]),true))o+=`<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="${Ht-top-bot}" fill="var(--rain)" opacity=".2"/>`;
     for(let v=lo;v<=hi+1e-9;v+=st)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${HL-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${String(v).replace(".",",")}</text>`;
     o+=ticks(X,Ht-bot+17,top,d0);
     if(c.dt)for(const v of[LIM.dmin,LIM.dmax])if(v<=hi)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ok)" stroke-width="2"/>`;
@@ -672,8 +684,9 @@ function drawDay(){
       S.forEach((a,m)=>o+=`<path d="${path(a)}" fill="none" stroke="${H[m].color}" stroke-width="1.2" opacity=".55"/>`);
       if(c.wind)o+=`<path d="${path(G)}" fill="none" stroke="var(${c.c})" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
       o+=`<path d="${path(M)}" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linejoin="round"/><path d="${path(M)}" fill="none" stroke="var(${c.c})" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="${X(hr)}" x2="${X(hr)}" y1="${top}" y2="${Ht-bot}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+      if(c.dew)o+=`<path d="${path(DW)}" fill="none" stroke="var(--rain)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>`;
       if(V2)o+=`<path d="${path(M2)}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"/>`;
-      if(M[hr]!=null){o+=`<circle cx="${X(hr)}" cy="${Y(M[hr])}" r="6" fill="var(${c.c})" stroke="var(--bg)" stroke-width="2"/>`;$("hv"+ci).textContent=c.f(M[hr])+c.u}
+      if(M[hr]!=null){o+=`<circle cx="${X(hr)}" cy="${Y(M[hr])}" r="6" fill="var(${c.c})" stroke="var(--bg)" stroke-width="2"/>`;$("hv"+ci).textContent=c.f(M[hr])+c.u;if(c.dew&&DW[hr]!=null)$("hv"+ci).insertAdjacentHTML("beforeend",`<small style="color:var(--rain)">rocío ${n0(DW[hr])}°</small>`)}
       if(c.wind)for(let h=0;h<=N;h++){const a=vdir(wdir(V.wind_speed_10m.map(x=>x[h]),V.wind_direction_10m.map(x=>x[h])));if(a==null)continue;
         if(h==hr)$("hv"+ci).textContent+=" del "+comp(a);
         if(h%(3*sp)==0)o+=`<path transform="translate(${X(h)} ${Ht-13}) rotate(${a+180})" d="M0 8V-7M-4.5-2.5L0-7.5L4.5-2.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>`}
