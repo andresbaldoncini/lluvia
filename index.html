@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#173a54">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--top:#173a54;--topink:#c9dbe8;--bg:#fff;--card:#f5f7f9;--ink:#22303c;--soft:#56646f;--line:#dde2e6;--day:#aab4bd;--night:#eceff2;--ctl:#fff;--ctlb:#c3ccd4;--on:#1b3a52;--warn:#8a3b12;--link:#1b5d8f;--ecm:#00008b;--hot:#d42a2a;--cold:#2f62e0;--sun:#f0b400;--rain:#1f7ae0;--gust:#0f8f7a;--whisk:#6b7781;--chip:#d5e4fa;--ok:#2c9a4b;--mid:#e9b000;--no:#d5392f}
-:root[data-t=dark]{color-scheme:dark;--top:#0f2636;--topink:#a9bfce;--bg:#212326;--card:#2f343a;--ink:#eef1f3;--soft:#b3bcc4;--line:#454c54;--day:#626c76;--night:#292e33;--ctl:#2f343a;--ctlb:#58626c;--on:#2b62c9;--warn:#ffb08a;--link:#8cc4ff;--ecm:#a9b6ff;--hot:#ff6161;--cold:#7da4ff;--sun:#ffe01f;--rain:#3390ff;--gust:#35cdb3;--whisk:#b3bcc4;--chip:#26498f;--ok:#45c56a;--mid:#f2c22b;--no:#ff6459}
+:root{color-scheme:light;--top:#173a54;--topink:#c9dbe8;--bg:#fff;--card:#f5f7f9;--ink:#22303c;--soft:#56646f;--line:#dde2e6;--day:#aab4bd;--night:#eceff2;--ctl:#fff;--ctlb:#c3ccd4;--on:#1b3a52;--warn:#8a3b12;--link:#1b5d8f;--ecm:#00008b;--hot:#d42a2a;--cold:#2f62e0;--sun:#f0b400;--rain:#1f7ae0;--gust:#0f8f7a;--whisk:#6b7781;--chip:#d5e4fa;--iv0:#e9e4f5;--iv1:#a98fdc;--iv2:#4f2a9b;--ok:#2c9a4b;--mid:#e9b000;--no:#d5392f}
+:root[data-t=dark]{color-scheme:dark;--top:#0f2636;--topink:#a9bfce;--bg:#212326;--card:#2f343a;--ink:#eef1f3;--soft:#b3bcc4;--line:#454c54;--day:#626c76;--night:#292e33;--ctl:#2f343a;--ctlb:#58626c;--on:#2b62c9;--warn:#ffb08a;--link:#8cc4ff;--ecm:#a9b6ff;--hot:#ff6161;--cold:#7da4ff;--sun:#ffe01f;--rain:#3390ff;--gust:#35cdb3;--whisk:#b3bcc4;--chip:#26498f;--iv0:#3b3650;--iv1:#7d63bd;--iv2:#cdb8ff;--ok:#45c56a;--mid:#f2c22b;--no:#ff6459}
 body{margin:0;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 main{max-width:900px;margin:auto;padding:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
@@ -68,6 +68,7 @@ th,td{padding:9px 3px;text-align:right;border-bottom:1px solid var(--line);white
 th:first-child,td:first-child{text-align:left}td i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
 .win{margin:22px 0 4px}.win h3{font-size:18px;margin:0}.wh{display:flex;align-items:center;justify-content:space-between;gap:12px}#wv{display:flex;flex:none}#wv button{position:relative;width:28px;min-height:24px;height:24px;padding:0;background:none;border-color:var(--line);color:var(--soft);border-radius:0 6px 6px 0;margin-left:-1px}#wv button::after{content:"";position:absolute;inset:-10px -10px -10px 0}#wv button:first-child::after{inset:-10px 0 -10px -10px}#wv button:first-child{border-radius:6px 0 0 6px}#wv button[aria-pressed=true]{background:var(--chip);border-color:var(--ctlb);color:var(--ink);z-index:1}#wv svg{width:14px;margin:auto;fill:none;stroke:currentColor}
 #wtxt{font-size:20px;font-weight:600;line-height:1.3;margin:4px 0 8px}#wwhy{margin:8px 0 0;font-size:15px}
+.inv{margin:30px 0 4px}.inv h3{font-size:18px;margin:0}.ih{display:flex;align-items:center;gap:4px}#ib{min-height:32px;width:32px;padding:0;border:0;background:none;color:var(--link);position:relative}#ib::after{content:"";position:absolute;inset:-6px}#ib svg{width:19px;height:19px;margin:auto}#inote{margin:4px 0 0;padding:10px 12px;border-radius:8px;background:var(--iv0);font-size:15px}.ir{margin:10px 0 0}.ir p{margin:0 0 5px;font-size:16px}.inv svg{height:44px}#iwhy{margin:10px 0 0;font-size:15px}details .tx{padding:0 13px 6px;font-size:14px}details .tx p{margin:0 0 9px}
 .key{display:flex;gap:14px;font-size:13px;color:var(--soft);margin:6px 0 0}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{padding:11px 13px;cursor:pointer}
 .lim{padding:0 13px 13px}.lim label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}.lim input{flex:none;width:76px;text-align:right}.lim button{margin-top:8px}
@@ -114,6 +115,13 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <p class="key"><span><i style="background:var(--ok)"></i>Buena</span><span><i style="background:var(--mid)"></i>Regular</span><span><i style="background:var(--no)"></i>No aplicar</span></p>
 <p id="wwhy"></p>
 <details><summary>Cambiar mis límites</summary><div class="lim" id="lim"></div></details></div>
+<div class="inv"><div class="ih"><h3>Riesgo de inversión térmica</h3><button id="ib" type="button" aria-label="Aclaración sobre este dato" aria-expanded="false" aria-controls="inote"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6" r="1.25" fill="currentColor"/><path d="M10 9.2V14.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<p id="inote" hidden><b>Es un dato deducido, no medido.</b> La inversión térmica es muy difícil de estimar con un pronóstico. Usalo como alerta y chequeala siempre a campo antes de aplicar.</p><div id="irows"></div>
+<p class="key" id="ikey"><span><i style="background:var(--iv0)"></i>Bajo</span><span><i style="background:var(--iv1)"></i>Medio</span><span><i style="background:var(--iv2)"></i>Alto</span></p>
+<p id="iwhy"></p>
+<details><summary>Cómo se calcula</summary><div class="tx"><p>Va aparte: la ventana de aplicación no la tiene en cuenta.</p>
+<p>Cuenta desde una hora antes de la puesta del sol hasta una hora después de la salida, y sube con poco viento (cortes en 4, 7 y 11 km/h), cielo despejado y aire más cálido a 80 m que a 2 m según GFS, ICON y GEM. Con más de 11 km/h nunca pasa de medio.</p>
+<p>Sirve para saber qué noches son de riesgo. La hora exacta puede correrse, el tercer día es el menos firme y en los bajos se forma antes. En el lote se confirma con humo o polvo que queda flotando.</p></div></details></div>
 <div class="cmp" style="margin-top:26px"><label for="cmp">Comparar con</label><select id="cmp"></select></div><p id="ctxt" hidden></p>
 <div id="hcs"></div>
 <h2 id="tname" style="font-size:18px;margin:0 0 4px"></h2>
@@ -181,7 +189,7 @@ const redraw=()=>tab=="m"?draw():tab=="d"?drawDay():tab=="p"?drawSheet():draw14(
 const HV="temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m".split(",");
 // Una sola descarga por hora y por modelo sirve para "Día" y para "Lluvia".
 async function loadH(){
-  const id=++run;series=[];H=[];TL=[];cur=null;$("msg").textContent=$("msgd").textContent=$("msgp").textContent="";draw();drawDay();drawSheet();
+  const id=++run;series=[];H=[];TL=[];IV=null;cur=null;$("msg").textContent=$("msgd").textContent=$("msgp").textContent="";draw();drawDay();drawSheet();
   const res=await progress(["lm","ld","lp"],MODELS.map(m=>[m[1],async()=>{
     const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${place[1]}&longitude=${place[2]}&hourly=${HV}&models=${m[0]}&forecast_days=15&timeformat=unixtime&timezone=${encodeURIComponent(TZ)}`);
     if(!j.hourly.temperature_2m.some(v=>v!=null)&&!j.hourly.precipitation.some(v=>v!=null))throw Error("sin datos");
@@ -203,6 +211,26 @@ async function loadH(){
   $("msg").textContent=$("msgd").textContent=$("msgp").textContent=!H.length?diag(res):bad.length?"Sin datos ahora: "+bad.join(", ")+".":"";
   if(!H.length)stamp.h=0;
   buildTL();draw();drawDay();drawSheet();
+  if(H.length)loadInv(id);
+}
+// Inversión térmica: pedido aparte y solo 4 días, así si falla no afecta al resto.
+let IV=null; // null: cargando; []: sin datos
+async function loadInv(id){
+  const res=await Promise.allSettled(["gfs_seamless","icon_seamless","gem_seamless"].map(m=>get(`https://api.open-meteo.com/v1/forecast?latitude=${place[1]}&longitude=${place[2]}&hourly=temperature_2m,temperature_80m,cloud_cover&models=${m}&forecast_days=4&timeformat=unixtime&timezone=${encodeURIComponent(TZ)}`)));
+  if(id!==run)return;
+  IV=res.filter(x=>x.status=="fulfilled"&&x.value.hourly).map(x=>x.value.hourly);drawDay();
+}
+// Riesgo para la hora i contada desde hoy a las 0: 0 bajo, 1 medio, 2 alto.
+function invAt(i){
+  const o=TL[i];if(!o||o.W==null||!IV)return null;
+  const t=H[0].d.time[0]+i*3600,d=Math.floor(i/24),h=i%24+.5,g=(k)=>IV.map(x=>x[k]?.[x.time.indexOf(t)]??null);
+  const n=solar(fmt(H[0].d.time[0]+d*DAY+43200,{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),place[1]).N/2,noon=12+(-45-place[2])/15,night=h<noon-n+1||h>noon+n-1;
+  const a=g("temperature_2m"),b=g("temperature_80m"),D=b.map((v,k)=>v==null||a[k]==null?null:v-a[k]).filter(v=>v!=null),dT=med(D),C=med(g("cloud_cover"));
+  const e={W:o.W,C,dT,warm:D.filter(v=>v>0).length,nD:D.length,night};
+  if(!night)e.l=0;
+  else{let s=o.W<=4?3:o.W<=7?2:o.W<=11?1:0;if(C!=null)s+=C<30?1:C>70?-1:0;if(dT!=null)s+=dT>=.5?2:dT>=-.3?1:-1;
+    e.l=s>=3?2:s>=1?1:0;if(o.W>11)e.l=Math.min(e.l,1)}
+  return e;
 }
 function diag(res){
   const e=[...new Set(res.map(r=>r.reason&&(r.reason.message||r.reason.name)))].join(" / ");
@@ -441,6 +469,25 @@ function drawWin(d0){
   const d=day[hr],v=!d?"":[...d.why].sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("; ");
   $("wwhy").innerHTML=!d||d.lvl==null?"":`<b>${cap(hourName(d0))}: ${LN[d.lvl].toLowerCase()}.</b> ${d.lvl?cap(v)+".":`Viento ${n0(d.W)} km/h, ráfagas ${n0(d.G)}, Delta T ${d1(d.DT)}, sin lluvia.`}`;
 }
+const IN=["bajo","medio","alto"],IC=["--iv0","--iv1","--iv2"];
+function drawInv(d0){
+  const K=[0,1,2].slice(0,sp).filter(k=>d0+k<3),cap=t=>t[0].toUpperCase()+t.slice(1),box=$("irows");
+  const empty=t=>{box.innerHTML=`<p class="hint" style="margin:6px 0 0">${t}</p>`;$("ikey").hidden=true;$("iwhy").textContent=""};
+  if(!K.length)return empty(`Se calcula solo para los próximos 3 días, hasta el ${dayName(2)}.`);
+  if(!IV)return empty("Cargando…");if(!IV.length)return empty("Sin datos ahora.");
+  $("ikey").hidden=false;
+  const W=Math.max(300,box.clientWidth||356),X=h=>HL+h/24*(W-HL-HR),w=X(1)-X(0),nowH=(Date.now()/1000-H[0].d.time[0])/3600;
+  box.innerHTML=K.map(k=>{const i0=(d0+k)*24,L=Array.from({length:24},(_,h)=>[h,invAt(i0+h)]).map(([h,e])=>[h,e&&e.l]),F=L.filter(x=>i0+x[0]+1>nowH),t=l=>join(runs(F,l).map(x=>`de ${x[0]} a ${x[1]} h`)),hi=t(2),mi=t(1);
+    const txt=!F.some(x=>x[1]!=null)?"sin datos":hi?"alto "+hi+(mi?", medio "+mi:""):mi?"medio "+mi:"bajo";
+    let o=hr>=k*24&&hr<k*24+24?`<rect x="${X(hr%24)-1.5}" y="0" width="${w+3}" height="27" rx="4" fill="var(--ink)"/>`:"";
+    L.forEach(([h,l])=>{if(l!=null)o+=`<rect x="${X(h)+.6}" y="2" width="${w-1.2}" height="23" rx="2.5" fill="var(${IC[l]})" ${i0+h+1<=nowH?'opacity=".45"':""}/>`});
+    for(let h=0;h<=24;h+=3)o+=`<text x="${X(h)}" y="40" text-anchor="middle" font-size="12" fill="var(--soft)">${h}</text>`;
+    return`<div class="ir"><p><b>${cap(dayName(d0+k))}:</b> ${txt}</p><svg data-k="${k}" viewBox="0 0 ${W} 44" role="img" aria-label="Riesgo de inversión hora por hora, ${dayName(d0+k)}">${o}</svg></div>`}).join("");
+  const e=invAt(d0*24+hr);
+  $("iwhy").innerHTML=!e||d0+Math.floor(hr/24)>2?"":`<b>${cap(hourName(d0))}: riesgo ${IN[e.l]}.</b> `+(!e.night?"De día el sol calienta el suelo y mezcla el aire.":[`Viento ${n0(e.W)} km/h`,e.C==null?"":`${n0(e.C)}% de nubes`,e.dT==null?"":Math.abs(e.dT)<.1?"misma temperatura a 80 m que a 2 m":`${d1(Math.abs(e.dT))}° más ${e.dT>0?"cálido":"fresco"} a 80 m que a 2 m`].filter(Boolean).join(", ")+"."+(e.nD?` ${e.warm} de ${e.nD} modelos ven inversión.`:""));
+}
+{const go=ev=>{const v=ev.target.closest("svg[data-k]");if(!v)return;const q=v.getBoundingClientRect(),h=+v.dataset.k*24+Math.max(0,Math.min(23,Math.floor((ev.clientX-q.left-HL)/(q.width-HL-HR)*24)));if(h!=hr){hr=h;drawDay()}};$("irows").addEventListener("click",go)}
+$("ib").onclick=()=>{const n=$("inote");n.hidden=!n.hidden;$("ib").setAttribute("aria-expanded",!n.hidden)};
 $("lim").innerHTML=[["wmin","Viento mínimo, km/h"],["wmax","Viento ideal hasta, km/h"],["wtop","Viento tope, km/h"],["gtop","Ráfaga tope, km/h"],["dmin","Delta T mínimo"],["dmax","Delta T ideal hasta"],["dtop","Delta T tope"],["dry","Horas sin lluvia después"]].map(([k,t])=>`<label>${t}<input type="number" inputmode="decimal" min="0" max="${k=="dry"?24:99}" step="${k=="dry"?1:"any"}" data-k="${k}"></label>`).join("")+`<button type="button" id="lim0">Volver a los valores iniciales</button><p class="hint">Entre el ideal y el tope sale regular; pasado el tope, no aplicar. Los modelos dan el viento a 10 m de altura: a la altura del dron suele ser menor.</p>`;
 const limFill=()=>$("lim").querySelectorAll("input").forEach(i=>i.value=LIM[i.dataset.k]);limFill();
 const limSet=()=>{save();buildTL();drawDay()};
@@ -482,7 +529,7 @@ function drawDay(){
     V.dt=V.temperature_2m.map((a,m)=>a.map((t,h)=>deltaT(t,V.relative_humidity_2m[m][h])));return V};
   const V=dayV(start);if(cmp==d0)cmp=-1;$("cmp").parentElement.hidden=sp>1;const V2=cmp<0||sp>1?null:dayV(H[0].d.time[0]+cmp*DAY);
   $("cmp").innerHTML=`<option value="-1">Ningún día</option>`+Array.from({length:15},(_,i)=>i==d0?"":`<option value="${i}"${i==cmp?" selected":""}>${dayName(i)[0].toUpperCase()+dayName(i).slice(1)}</option>`).join("");
-  drawWin(d0);
+  drawWin(d0);drawInv(d0);
   const fullOf=(V,k,f,a=0,b=N)=>V[k].map(x=>x.slice(a,b)).filter(x=>x.every(v=>v!=null)).map(f),full=(k,f)=>fullOf(V,k,f);
   const tx=full("temperature_2m",mx),ti=full("temperature_2m",mn),// Hoy cuenta solo desde esta hora, igual que la pestaña Lluvia; lo anterior va aparte.
   nowH=Math.floor((Date.now()/1000-H[0].d.time[0])/3600),today=d0==0&&nowH>0&&nowH<24,ra=fullOf(V,"precipitation",sum,today?nowH:0,24),past=today?med(fullOf(V,"precipitation",sum,0,nowH)):null,gu=full("wind_gusts_10m",mx),wi=full("wind_speed_10m",mx),hx=full("relative_humidity_2m",mx),hn=full("relative_humidity_2m",mn);
