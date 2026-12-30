@@ -129,7 +129,7 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <p class="key" id="ikey"><span><i style="background:var(--iv0)"></i>Bajo</span><span><i style="background:var(--iv1)"></i>Medio</span><span><i style="background:var(--iv2)"></i>Alto</span></p>
 <p id="iwhy"></p>
 <details><summary>Cómo se calcula y cómo medirla</summary><div class="tx"><p>Cuenta desde una hora antes de la puesta del sol hasta una hora después de la salida. La ventana de aplicación no la tiene en cuenta.</p>
-<p><b>El viento es lo que más pesa</b> y pone el techo: hasta 6 km/h puede ser alto; de 6 a 10, alto solo si la temperatura lo confirma; de 10 a 14, medio como mucho; más de 14, bajo. Es viento a 10 m. A tu altura, 2 m, de noche se calcula en 0,6 de ese valor.</p>
+<p><b>El viento es lo que más pesa</b> y pone el techo. Con calma suma 3 puntos y pierde medio por cada km/h, hasta 0 en 6. De noche, con 4 km/h o menos, nunca da bajo. Hasta 6 km/h puede ser alto; de 6 a 10, alto solo si la temperatura lo confirma; de 10 a 14, medio como mucho; más de 14, bajo. Es viento a 10 m. A tu altura, 2 m, de noche se calcula en 0,6 de ese valor.</p>
 <p>Después mira la temperatura del suelo contra la del aire a 2 m: con el suelo 1° más frío ya pesa fuerte. El cielo despejado suma, y la temperatura a 80 m solo confirma.</p>
 <p>Los cortes se armaron con trabajos de INTA Pergamino, USDA, Virginia Tech y GRDC, pero son un criterio propio, sin calibrar en la zona.</p>
 <p><b>Para medirla:</b> un termómetro a 15-30 cm del suelo o del cultivo y otro a 2,5-3 m, los dos a la sombra y ventilados. Si arriba está más cálido, hay inversión. También sirve el humo o el polvo: si queda flotando y se corre de costado, no apliques.</p></div></details></details>
@@ -234,14 +234,15 @@ function invAt(i){
   const a=g("temperature_2m"),dif=k=>g(k).map((v,m)=>v==null||a[m]==null?null:v-a[m]).filter(v=>v!=null),S=dif("surface_temperature"),dS=med(S),dT=med(dif("temperature_80m")),C=med(g("cloud_cover"));
   const e={W:o.W,C,dT,dS,cold:S.filter(v=>v<=-.3).length,nS:S.length,night,l:0};
   if(!night)return e;
-  // El viento manda: da los puntos de base y además pone el techo del riesgo.
-  let p=o.W<=6?3:o.W<=10?2:1;
+  // El viento suma con poco viento y además pone el techo del riesgo.
+  let p=Math.max(0,(6-o.W)*.5); // 3 puntos con calma, 0,5 menos por cada km/h, 0 desde 6
   // Suelo más frío que el aire: la inversión nace ahí. Los modelos lo dan de más cálido de noche, por eso solo resta si es claramente más cálido.
   if(dS!=null)p+=dS<=-1?2:dS<=-.3?1:dS>1?-1:0;
   const up=dT!=null&&dT>=-.3;if(up)p+=1; // a 80 m lo normal es ~0,8° menos; solo confirma, nunca resta
   if(C!=null)p+=C<30?1:C>70?-1:0;
   const strong=dS!=null&&dS<=-1||up,top=o.W<=6?2:o.W<=10?(strong?2:1):o.W<=14?1:0;
   e.l=Math.min(top,p>=3?2:p>=1?1:0);
+  if(o.W<=4)e.l=Math.max(e.l,1); // de noche y casi sin viento nunca es bajo (INTA Pergamino)
   return e;
 }
 function diag(res){
