@@ -106,8 +106,8 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 </header>
 <nav id="nav"><div id="tabs" role="tablist">
 <button role="tab" id="td" aria-controls="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Día</button>
-<button role="tab" id="t14" aria-controls="p14"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>14 días</button>
 <button role="tab" id="tm" aria-controls="pm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Lluvia</button>
+<button role="tab" id="t14" aria-controls="p14"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>14 días</button>
 <button role="tab" id="tp" aria-controls="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Planilla</button>
 </div></nav>
 <main id="main">
@@ -393,9 +393,9 @@ async function load14(){
 }
 const n0=v=>v==null?"s/d":String(Math.round(v)).replace("-0","0"),n1=v=>v==null?"s/d":(v>=10||v<.05?String(Math.round(v)):v.toFixed(1).replace(".",","));
 const CARDS=[
+ {t:"Lluvia: probabilidad y total",v:"precipitation_sum",c:"--rain",u:" mm",f:n1,min:10,prob:1},
  {t:"Temperatura máxima y mínima",band:1,u:"°",f:n0},
  {t:"Horas de sol",v:"shortwave_radiation_sum",c:"--sun",u:" h",f:n0,min:14,step:5,icon:1},
- {t:"Lluvia: probabilidad y total",v:"precipitation_sum",c:"--rain",u:" mm",f:n1,min:10,prob:1},
  {t:"Ráfagas máximas",v:"wind_gusts_10m_max",c:"--gust",u:" km/h",f:n0,min:40}];
 function sky(x,y,c){
   if(c==null)return"";
