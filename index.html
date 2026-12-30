@@ -120,7 +120,9 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <p class="key" id="ikey"><span><i style="background:var(--iv0)"></i>Bajo</span><span><i style="background:var(--iv1)"></i>Medio</span><span><i style="background:var(--iv2)"></i>Alto</span></p>
 <p id="iwhy"></p>
 <details><summary>Cómo se calcula</summary><div class="tx"><p>Va aparte: la ventana de aplicación no la tiene en cuenta.</p>
-<p>Cuenta desde una hora antes de la puesta del sol hasta una hora después de la salida, y sube con poco viento (cortes en 4, 7 y 11 km/h), cielo despejado y aire más cálido a 80 m que a 2 m según GFS, ICON y GEM. Con más de 11 km/h nunca pasa de medio.</p>
+<p>Cuenta desde una hora antes de la puesta del sol hasta una hora después de la salida.</p>
+<p><b>El viento es lo que más pesa</b> y pone el techo: hasta 4 km/h puede ser alto; de 4 a 7, alto solo si la temperatura lo confirma; de 7 a 11, medio como mucho; más de 11, bajo. Es viento a 10 m, a la altura del cultivo hay menos.</p>
+<p>Después mira la temperatura del suelo contra la del aire a 2 m, porque la inversión nace cuando el suelo se enfría. El cielo despejado suma y el aire más cálido a 80 m confirma.</p>
 <p>Sirve para saber qué noches son de riesgo. La hora exacta puede correrse, el tercer día es el menos firme y en los bajos se forma antes. En el lote se confirma con humo o polvo que queda flotando.</p></div></details></div>
 <div class="cmp" style="margin-top:26px"><label for="cmp">Comparar con</label><select id="cmp"></select></div><p id="ctxt" hidden></p>
 <div id="hcs"></div>
@@ -216,7 +218,7 @@ async function loadH(){
 // Inversión térmica: pedido aparte y solo 4 días, así si falla no afecta al resto.
 let IV=null; // null: cargando; []: sin datos
 async function loadInv(id){
-  const res=await Promise.allSettled(["gfs_seamless","icon_seamless","gem_seamless"].map(m=>get(`https://api.open-meteo.com/v1/forecast?latitude=${place[1]}&longitude=${place[2]}&hourly=temperature_2m,temperature_80m,cloud_cover&models=${m}&forecast_days=4&timeformat=unixtime&timezone=${encodeURIComponent(TZ)}`)));
+  const res=await Promise.allSettled([["ecmwf_ifs","surface_temperature"],["gfs_seamless","surface_temperature,temperature_80m"],["icon_seamless","surface_temperature,temperature_80m"],["gem_seamless","temperature_80m"],["ukmo_seamless","surface_temperature"],["cma_grapes_global","surface_temperature"]].map(([m,v])=>get(`https://api.open-meteo.com/v1/forecast?latitude=${place[1]}&longitude=${place[2]}&hourly=temperature_2m,cloud_cover,${v}&models=${m}&forecast_days=4&timeformat=unixtime&timezone=${encodeURIComponent(TZ)}`)));
   if(id!==run)return;
   IV=res.filter(x=>x.status=="fulfilled"&&x.value.hourly).map(x=>x.value.hourly);drawDay();
 }
@@ -225,11 +227,16 @@ function invAt(i){
   const o=TL[i];if(!o||o.W==null||!IV)return null;
   const t=H[0].d.time[0]+i*3600,d=Math.floor(i/24),h=i%24+.5,g=(k)=>IV.map(x=>x[k]?.[x.time.indexOf(t)]??null);
   const n=solar(fmt(H[0].d.time[0]+d*DAY+43200,{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),place[1]).N/2,noon=12+(-45-place[2])/15,night=h<noon-n+1||h>noon+n-1;
-  const a=g("temperature_2m"),b=g("temperature_80m"),D=b.map((v,k)=>v==null||a[k]==null?null:v-a[k]).filter(v=>v!=null),dT=med(D),C=med(g("cloud_cover"));
-  const e={W:o.W,C,dT,warm:D.filter(v=>v>0).length,nD:D.length,night};
-  if(!night)e.l=0;
-  else{let s=o.W<=4?3:o.W<=7?2:o.W<=11?1:0;if(C!=null)s+=C<30?1:C>70?-1:0;if(dT!=null)s+=dT>=.5?2:dT>=-.3?1:-1;
-    e.l=s>=3?2:s>=1?1:0;if(o.W>11)e.l=Math.min(e.l,1)}
+  const a=g("temperature_2m"),dif=k=>g(k).map((v,m)=>v==null||a[m]==null?null:v-a[m]).filter(v=>v!=null),S=dif("surface_temperature"),dS=med(S),dT=med(dif("temperature_80m")),C=med(g("cloud_cover"));
+  const e={W:o.W,C,dT,dS,cold:S.filter(v=>v<=-.5).length,nS:S.length,night,l:0};
+  if(!night)return e;
+  // El viento manda: da los puntos de base y además pone el techo del riesgo.
+  let p=o.W<=4?3:o.W<=7?2:1;
+  if(dS!=null)p+=dS<=-2?2:dS<=-.5?1:-1; // suelo más frío que el aire: la inversión nace ahí
+  if(dT!=null&&dT>=.5)p+=1;             // 80 m solo confirma, nunca resta
+  if(C!=null)p+=C<30?1:C>70?-1:0;
+  const strong=dS!=null&&dS<=-2||dT!=null&&dT>=.5,top=o.W<=4?2:o.W<=7?(strong?2:1):o.W<=11?1:0;
+  e.l=Math.min(top,p>=3?2:p>=1?1:0);
   return e;
 }
 function diag(res){
@@ -484,7 +491,7 @@ function drawInv(d0){
     for(let h=0;h<=24;h+=3)o+=`<text x="${X(h)}" y="40" text-anchor="middle" font-size="12" fill="var(--soft)">${h}</text>`;
     return`<div class="ir"><p><b>${cap(dayName(d0+k))}:</b> ${txt}</p><svg data-k="${k}" viewBox="0 0 ${W} 44" role="img" aria-label="Riesgo de inversión hora por hora, ${dayName(d0+k)}">${o}</svg></div>`}).join("");
   const e=invAt(d0*24+hr);
-  $("iwhy").innerHTML=!e||d0+Math.floor(hr/24)>2?"":`<b>${cap(hourName(d0))}: riesgo ${IN[e.l]}.</b> `+(!e.night?"De día el sol calienta el suelo y mezcla el aire.":[`Viento ${n0(e.W)} km/h`,e.C==null?"":`${n0(e.C)}% de nubes`,e.dT==null?"":Math.abs(e.dT)<.1?"misma temperatura a 80 m que a 2 m":`${d1(Math.abs(e.dT))}° más ${e.dT>0?"cálido":"fresco"} a 80 m que a 2 m`].filter(Boolean).join(", ")+"."+(e.nD?` ${e.warm} de ${e.nD} modelos ven inversión.`:""));
+  $("iwhy").innerHTML=!e||d0+Math.floor(hr/24)>2?"":`<b>${cap(hourName(d0))}: riesgo ${IN[e.l]}.</b> `+(!e.night?"De día el sol calienta el suelo y mezcla el aire.":[`Viento ${n0(e.W)} km/h`,e.dS==null?"":Math.abs(e.dS)<.1?"suelo a la misma temperatura que el aire":`suelo ${d1(Math.abs(e.dS))}° más ${e.dS<0?"frío":"cálido"} que el aire a 2 m`,e.C==null?"":`${n0(e.C)}% de nubes`].filter(Boolean).join(", ")+"."+(e.nS?` ${e.cold} de ${e.nS} modelos ven el suelo enfriando el aire.`:"")+(e.dT!=null&&e.dT>=.5?` A 80 m está ${d1(e.dT)}° más cálido, lo confirma.`:""));
 }
 {const go=ev=>{const v=ev.target.closest("svg[data-k]");if(!v)return;const q=v.getBoundingClientRect(),h=+v.dataset.k*24+Math.max(0,Math.min(23,Math.floor((ev.clientX-q.left-HL)/(q.width-HL-HR)*24)));if(h!=hr){hr=h;drawDay()}};$("irows").addEventListener("click",go)}
 $("ib").onclick=()=>{const n=$("inote");n.hidden=!n.hidden;$("ib").setAttribute("aria-expanded",!n.hidden)};
