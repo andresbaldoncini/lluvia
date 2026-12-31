@@ -59,6 +59,17 @@ body{padding-bottom:64px}
 #md form{display:block;margin:0}#md h2{font-size:20px;margin:0 0 10px}.mq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mq button{border-radius:22px}
 #ml label{display:flex;align-items:center;gap:11px;min-height:44px;border-top:1px solid var(--line)}#ml i{width:13px;height:13px;border-radius:50%;flex:none}#ml input{flex:none;margin:0 0 0 auto;width:24px;height:24px;min-height:0;padding:0;accent-color:#1f7a4d}#ml small{color:var(--soft)}
 #mok{width:100%;background:var(--on);color:#fff;border-color:var(--on);font-weight:600}#mok:disabled{opacity:.45}
+/* Primer ingreso */
+.first{padding-bottom:0}
+#land{padding:6px 18px 0;color:#fff}.lb{display:flex;align-items:center;gap:9px;margin:0;font-weight:600;font-size:15px}#ldots{display:flex;gap:3px}#ldots i{width:7px;height:7px;border-radius:50%}
+#land h2{font-size:clamp(32px,9.6vw,46px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:20px 0 10px;text-wrap:balance}.ls{font-size:18px;line-height:1.35;margin:0;color:var(--topink)}
+#lfan{margin:10px -18px 14px}#lfan .l{stroke-dasharray:1;animation:lf 1.5s cubic-bezier(.3,0,.3,1) both}@keyframes lf{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#lfan .t{animation:lt .4s 1.3s both}@keyframes lt{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#lfan .l,#lfan .t{animation:none}}
+#geo{width:100%;min-height:54px;border:0;border-radius:12px;background:#ffc93c;color:#2a1e00;font-size:18px;font-weight:700}.lo{text-align:center;margin:10px 0 0;font-size:15px;color:var(--topink)}
+.first #f{padding:8px 18px 22px}.first #found{padding:0 18px}.first #found:not(:empty){padding-bottom:22px}.first #f button{background:none;color:#fff;border-color:var(--topink)}
+#land2{max-width:900px;margin:auto}.lx{background:var(--b);padding:20px 18px 18px}.lx h3{margin:0;font-size:22px;letter-spacing:-.015em;line-height:1.2;color:var(--i)}.lx p{margin:4px 0 12px;font-size:15px}.lx .le{margin:8px 0 0;font-weight:600;color:var(--i)}
+#lr{display:flex;gap:5px}#lr svg{width:28px;height:34px}#lviento{display:grid;grid-template-columns:repeat(8,1fr);border-radius:8px;overflow:hidden;text-align:center;font-size:16px;line-height:44px;color:#111}
+.lf{padding:18px;margin:0;font-size:14px;color:var(--soft)}
 /* Día */
 #strip{margin:0 -14px 8px;gap:6px;padding:0 10px}
 #strip button{position:relative;width:82px;min-height:116px;padding:5px 2px 6px;line-height:1.25;text-align:center;border:3px solid transparent;border-radius:12px;background:var(--sn);color:var(--ink)}
@@ -69,15 +80,15 @@ body{padding-bottom:64px}
 #strip small{display:block;font-size:13px;color:var(--soft)}#strip small.w{color:var(--mm);font-weight:600}
 #span{display:flex;justify-content:flex-end;align-items:center;gap:2px;margin-bottom:12px;color:var(--soft);font-size:15px}#span::before{content:"Ver";margin-right:6px}#span::after{content:"días";margin-left:4px}#span button{min-height:44px;min-width:46px;padding:0;font-size:17px;border:0;border-radius:20px;background:none}#span button[aria-pressed=true]{background:var(--as);color:var(--ai);font-weight:600}
 .multi{display:block}.multi button{display:grid;grid-template-columns:1fr auto 5.2em;align-items:baseline;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
-.multi button b{font-size:30px;letter-spacing:-.03em;text-align:right}.five button{padding:3px 0;min-height:40px;gap:10px}.five button b{font-size:21px;letter-spacing:-.01em}.multi button b{color:var(--hot);font-variant-numeric:tabular-nums}.multi button b:last-child{color:var(--rain)}
+.multi button b{font-size:30px;letter-spacing:-.03em;text-align:right}.multi button{padding:3px 0;min-height:40px;gap:10px}.multi button b{font-size:21px;letter-spacing:-.01em}.multi button b{color:var(--hot);font-variant-numeric:tabular-nums}.multi button b:last-child{color:var(--rain)}
 #wtxt div{font-size:16px;font-weight:400;padding:2px 0}#wtxt div b{font-weight:600}
-#dname{font-size:24px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+#dname{font-size:18px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.big>div{border-top:3px solid var(--c);padding-top:8px}
-.big b{display:block;font-size:clamp(44px,14vw,68px);line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big>div{border-top:2px solid var(--c);padding-top:6px}
+.big b{display:block;font-size:36px;line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .big>div:first-child b{color:var(--hot)}.big b span{color:var(--cold)}.big b small{font-size:.4em;letter-spacing:0;margin-left:.15em}
-.big p{margin:6px 0 0;font-size:14px;color:var(--soft)}
-dl{margin:18px 0 26px}dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}
+.big p{margin:4px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:12px 0 18px;padding-bottom:1px;border-bottom:1px solid var(--line);font-size:14px}dl div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}dl .w2{grid-column:1/3}
 dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}#hcs{padding-top:14px}
 .hc{margin-bottom:24px}.hc h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;margin:0 0 6px}.hc h3 b{font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
 svg *{pointer-events:none}
@@ -111,11 +122,24 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <body>
 <header><h1 class="vh" id="h"></h1>
 <div class="scroll" id="places"></div>
+<section id="land" hidden>
+<p class="lb"><span id="ldots" aria-hidden="true"></span>Diez Pronósticos</p>
+<h2>Dejá de consultar el clima como tu suegra.</h2>
+<p class="ls">Ella mira un solo pronóstico. Acá comparás diez.</p>
+<div id="lfan"></div>
+<button id="geo" type="button">Ver el pronóstico donde estoy</button>
+<p class="lo">o buscá tu localidad</p>
+</section>
 <form id="f" hidden><input id="q" placeholder="Localidad o lat, lon" aria-label="Localidad o latitud y longitud"><button>Buscar</button></form>
 <div id="found" role="status"></div>
-<p id="empty" hidden>Buscá tu localidad para empezar. Podés cargar varias: quedan guardadas solo en este teléfono.</p>
 <div id="edit" hidden><button id="ren" type="button">Cambiar nombre</button><button id="drop" type="button"></button></div>
 </header>
+<section id="land2" hidden>
+<div class="lx" style="--b:var(--t1b);--i:var(--t1)"><h3>¿Entro al lote?</h3><p>Te marca las horas buenas para pulverizar, con tus límites.</p><div id="lw"></div><p class="le">Buena de 6 a 10 h y de 20 a 24 h</p></div>
+<div class="lx" style="--b:var(--t3b);--i:var(--t3)"><h3>¿Llueve o no llueve?</h3><p>Ves cuántos modelos dicen que sí. Uno solo no es noticia.</p><div id="lr"></div><p class="le">7 de 10 dan lluvia</p></div>
+<div class="lx" style="--b:var(--t4b);--i:var(--t4)"><h3>¿Y a la tarde?</h3><p>Hora por hora: temperatura, viento, ráfagas, humedad y rocío.</p><div id="lviento"></div><p class="le">Viento cada 3 horas, en km/h</p></div>
+<p class="lf">Los dibujos son ejemplos. Es gratis, sin publicidad y sin cuenta. Tus lugares quedan guardados solo en tu teléfono.</p>
+</section>
 <nav id="nav"><div id="tabs" role="tablist">
 <button role="tab" id="td" aria-controls="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Día</button>
 <button role="tab" id="tm" aria-controls="pm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Lluvia</button>
@@ -204,9 +228,24 @@ function progress(ids,jobs,live){
   return Promise.allSettled(jobs.map(([n,f])=>f().finally(()=>{left.delete(n);paint()})));
 }
 let fopen=false; // buscador abierto
+// Dibujo del primer ingreso: diez líneas que van juntas y después se abren, y la única que mira tu suegra. Es ilustrativo.
+function landing(){
+  if($("lfan").firstChild)return;
+  $("ldots").innerHTML=MODELS.map(m=>`<i style="background:${m[0]=="ecmwf_ifs"?"#a9b6ff":m[2]}"></i>`).join("");
+  const end=[22,38,50,61,74,88,104,121,139,152],k=[4,7,1,9,0,5,2,8,3,6],W=390,line=(y,j)=>`M0 ${118+j} C70 ${116-j} 110 ${92+j} 165 ${92-j} S270 ${y+(92-y)*.35} ${W} ${y}`;
+  $("lfan").innerHTML=`<svg viewBox="0 0 ${W} 186" role="img" aria-label="Diez pronósticos que coinciden los primeros días y después se separan. Tu suegra mira uno solo.">`
+   +end.map((y,i)=>{const m=MODELS[k[i]];return `<path class="l" pathLength="1" d="${line(y,(i%3-1)*2.500)}" fill="none" stroke="${m[0]=="ecmwf_ifs"?"#a9b6ff":m[2]}" stroke-width="3" stroke-linecap="round" style="animation-delay:${i*45}ms"/>`}).join("")
+   +`<g class="t"><circle cx="${W-62}" cy="67" r="5.500" fill="#fff"/><path d="M${W-62} 60V34" stroke="#fff" stroke-width="1.500"/><text x="${W-54}" y="28" text-anchor="end" font-size="14" font-weight="600" fill="#fff">el que mira tu suegra</text>
+   <text x="18" y="178" font-size="14" fill="#fff" font-weight="600">Van juntos: confiá</text><text x="${W-18}" y="178" text-anchor="end" font-size="14" fill="#fff" font-weight="600">Se abren: ojo</text></g></svg>`;
+  const L=[1,1,1,1,1,1,2,2,2,2,1,0,0,0,0,0,0,0,1,1,2,2,2,2];
+  $("lw").innerHTML=`<svg viewBox="0 0 336 66" aria-hidden="true">${L.map((v,h)=>{const H=[14,30,46][v];return `<rect x="${h*14+1}" y="${48-H}" width="12" height="${H}" rx="2.500" fill="var(${["--no","--mid","--ok"][v]})"/>`}).join("")}${[0,6,12,18,24].map(h=>`<text x="${h*14}" y="63" font-size="12" fill="var(--soft)" text-anchor="${h==0?"start":h==24?"end":"middle"}">${h}</text>`).join("")}</svg>`;
+  $("lr").innerHTML=Array.from({length:10},(_,i)=>`<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 3c4.500 6 7 9.500 7 13a7 7 0 0 1-14 0c0-3.500 2.500-7 7-13z" fill="${i<7?"var(--rain)":"none"}" stroke="var(--rain)" stroke-width="1.800"/></svg>`).join("");
+  const V=[6,8,13,22,29,34,21,11],c=V.map(v=>wg(WG.w,v/1.852)),g=(a,b)=>b?a.map((x,i)=>Math.round((x+b[i])/2)):a;
+  $("lviento").innerHTML=V.map((v,i)=>`<span style="background:linear-gradient(90deg,rgb(${g(c[i],c[i-1])}),rgb(${c[i]}) 35%,rgb(${c[i]}) 65%,rgb(${g(c[i],c[i+1])}))">${v}</span>`).join("");
+}
 function load(){stamp={};show()}
 function show(){
-  save();$("nav").hidden=$("main").hidden=!place;$("empty").hidden=!!place;document.documentElement.dataset.t=theme;document.documentElement.dataset.tab=tab;$("theme").textContent=theme=="dark"?"Modo claro":"Modo oscuro";
+  save();$("nav").hidden=$("main").hidden=!place;$("land").hidden=$("land2").hidden=!!place;document.body.classList.toggle("first",!place);if(!place)landing();document.documentElement.dataset.t=theme;document.documentElement.dataset.tab=tab;$("theme").textContent=theme=="dark"?"Modo claro":"Modo oscuro";
   bar();controls();$("f").hidden=!!place&&!fopen;
   if(!place){$("h").textContent="Diez Pronósticos";return}
   $("h").textContent="Pronóstico para "+place[0];
@@ -366,8 +405,11 @@ const askName=(txt,val,ok)=>{const f=document.createElement("form"),l=document.c
   f.onsubmit=e=>{e.preventDefault();ok(i.value.trim())};$("found").replaceChildren(f);i.focus();i.select()};
 const freeName=(n,me)=>{while(places.some(x=>x!==me&&x[0]==n))n+=" (otra)";return n};
 $("ren").onclick=()=>askName("Nombre nuevo para "+place[0],place[0],n=>{if(n){const me=places.find(x=>x[0]==place[0]);me[0]=freeName(n,me);place=me}$("found").replaceChildren();fopen=false;show()});
-const addPlace=p=>{place=places.find(x=>x[1]==p[1]&&x[2]==p[2]);if(!place){p[0]=freeName(p[0]);places.push(place=p)}
-  $("q").value="";$("found").replaceChildren();fopen=false;load()};
+const addPlace=p=>{const first=!place;place=places.find(x=>x[1]==p[1]&&x[2]==p[2]);if(!place){p[0]=freeName(p[0]);places.push(place=p)}
+  $("q").value="";$("found").replaceChildren();fopen=false;load();if(first)scrollTo(0,0)};
+$("geo").onclick=()=>{const say=t=>{const p=document.createElement("p");p.textContent=t;$("found").replaceChildren(p);p.scrollIntoView({block:"nearest"})};
+  if(!navigator.geolocation)return say("Este navegador no da la ubicación. Buscá tu localidad.");say("Buscando tu ubicación…");
+  navigator.geolocation.getCurrentPosition(x=>askName("¿Cómo se llama este lugar?","Mi ubicación",n=>addPlace([n||"Mi ubicación",+x.coords.latitude.toFixed(3),+x.coords.longitude.toFixed(3)])),()=>say("No se pudo obtener la ubicación. Buscá tu localidad o poné las coordenadas."),{timeout:15000,maximumAge:600000})};
 $("drop").onclick=()=>{places=places.filter(p=>p[0]!=place[0]);place=places[0]||null;$("found").replaceChildren();fopen=false;load()};
 $("f").onsubmit=async e=>{
   e.preventDefault();const q=$("q").value.trim(),say=t=>{const p=document.createElement("p");p.textContent=t;$("found").replaceChildren(p)};if(!q)return;
@@ -644,17 +686,17 @@ function drawDay(){
   const fullOf=(V,k,f,a=0,b=N)=>{const e=[];return tag(V[k].map((x,m)=>[x.slice(a,b),m]).filter(([x,m])=>x.every(v=>v!=null)&&e.push(isE(H[m].id))).map(([x])=>f(x)),e)},full=(k,f)=>fullOf(V,k,f);
   const tx=full("temperature_2m",mx),ti=full("temperature_2m",mn),// Hoy cuenta solo desde esta hora, igual que la pestaña Lluvia.
   nowH=Math.floor((Date.now()/1000-H[0].d.time[0])/3600),today=d0==0&&nowH>0&&nowH<24,ra=fullOf(V,"precipitation",sum,today?nowH:0,24),gu=full("wind_gusts_10m",mx),wi=full("wind_speed_10m",mx),hx=full("relative_humidity_2m",mx),hn=full("relative_humidity_2m",mn);
-  const nm=fmt(start+43200,{weekday:"long",day:"numeric",month:"long"}).replace(",","");$("dname").textContent=sp>1?`Del ${dayName(d0,1)} al ${fmt(start+(sp-1)*DAY+43200,{weekday:"long",day:"numeric",month:"long"}).replace(",","")}`:(d0==0?"Hoy, ":d0==1?"Mañana, ":"")+(d0<2?nm:nm[0].toUpperCase()+nm.slice(1));
+  const nm=fmt(start+43200,{weekday:"long",day:"numeric",month:"long"}).replace(",","");$("dname").textContent=sp>1?`Del ${fmt(start+43200,{weekday:"short",day:"numeric"}).replace(/[.,]/g,"")} al ${fmt(start+(sp-1)*DAY+43200,{weekday:"short"}).replace(/[.,]/g,"")} ${fmt(start+(sp-1)*DAY+43200,{day:"numeric",month:"long"})}`:(d0==0?"Hoy, ":d0==1?"Mañana, ":"")+(d0<2?nm:nm[0].toUpperCase()+nm.slice(1));
   const rg=(a,f,u)=>a.length>1?`entre ${f(mn(a))} y ${f(mx(a))}${u}`:"un solo modelo",wet=ra.filter(v=>v>=1).length;
   const solo=on.size==1?"Según "+H[0].name:"Un solo modelo llega a este día";
-  $("big").className=sp>1?"multi"+(sp==5?" five":""):"big";
+  $("big").className=sp>1?"multi":"big";
   if(sp>1){$("big").replaceChildren(...Array.from({length:sp},(_,k)=>{const q=(v,f)=>wmed(fullOf(V,v,f,k*24,k*24+24)),a=q("temperature_2m",mx),b=q("temperature_2m",mn),c=wmed(fullOf(V,"precipitation",sum,k==0&&today?nowH:k*24,k*24+24)),e=document.createElement("button"),n=dayName(d0+k);
     e.innerHTML=`<span>${n[0].toUpperCase()+n.slice(1)}${k==0&&today?"<small style='display:block;font-size:13px;color:var(--soft)'>lluvia: lo que queda</small>":""}</span><b>${a==null?"s/d":n0(a)+"°"} <span style="color:var(--cold)">${b==null?"":n0(b)+"°"}</span></b><b>${c==null?"s/d":n1(c)+"<small style='font-size:.5em'> mm</small>"}</b>`;
     e.onclick=()=>{di=d0+k;sp=1;hr%=24;save();controls();drawDay()};return e}))}
   else $("big").innerHTML=`<div style="--c:var(--hot)"><b>${tx.length?n0(wmed(tx))+"°":"s/d"} <span>${ti.length?n0(wmed(ti))+"°":""}</span></b><p>${tx.length>1?`Máxima ${rg(tx,n0,"°")}<br>Mínima ${rg(ti,n0,"°")}`:tx.length?solo:"Sin datos para este día"}</p></div><div style="--c:var(--rain)"><b>${ra.length?n1(wmed(ra))+"<small>mm</small>":"s/d"}</b><p>${!ra.length?"Sin datos para este día":mx(ra)<.05?(ra.length<2?"Sin lluvia":"Ningún modelo da lluvia")+(today?" en lo que queda de hoy":""):(today?"En lo que queda de hoy:<br>":"")+(ra.length<2?solo:`${wet} de ${ra.length} modelos dan 1 mm o más<br>Van de ${n1(mn(ra))} a ${n1(mx(ra))} mm`)}</p></div>`;
   const all=[];for(let h=0;h<N;h++)all.push(...wdir(V.wind_speed_10m.map(a=>a[h]),V.wind_direction_10m.map(a=>a[h])));
   const fact=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,from=comp(vdir(all));
-  $("facts").innerHTML=fact("Viento más fuerte",wi.length?`${n0(wmed(wi))} km/h`:"s/d")+fact("Ráfaga máxima",gu.length?`${n0(wmed(gu))} km/h`:"s/d")+fact("Viene sobre todo del",from||"s/d")+fact("Humedad",hn.length?`${n0(wmed(hn))} a ${n0(wmed(hx))}%`:"s/d")+fact(sp>1?"Modelos que cubren todo el período":"Modelos que llegan a este día",`${tx.length} de ${on.size}`);
+  $("facts").innerHTML=fact("Viento máx.",wi.length?`${n0(wmed(wi))} km/h`:"s/d")+fact("Ráfaga máx.",gu.length?`${n0(wmed(gu))} km/h`:"s/d")+fact("Viene del",from||"s/d")+fact("Humedad",hn.length?`${n0(wmed(hn))} a ${n0(wmed(hx))}%`:"s/d")+(tx.length<on.size?`<div class="w2"><dt>${sp>1?"Modelos que cubren estos días":"Modelos que llegan a este día"}</dt><dd>${tx.length} de ${on.size}</dd></div>`:"");
   const atOf=(V,k)=>Array.from({length:N+1},(_,h)=>wmed(V[k].map(a=>a[h]))),at=k=>atOf(V,k);
   $("ctxt").hidden=!V2;
   if(V2){const d=(k,f)=>{const a=wmed(full(k,f)),b=wmed(fullOf(V2,k,f));return a==null||b==null?null:a-b},x=d("temperature_2m",mx),y=d("temperature_2m",mn),z=d("precipitation",sum),q=(v,u,f)=>Math.abs(v)<(u==" mm"?.5:.5)?"igual":f(Math.abs(v))+u+(v>0?" más":" menos");
