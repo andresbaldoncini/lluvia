@@ -67,9 +67,9 @@ body{padding-bottom:64px}
 #strip b{display:block;font-size:15px;font-weight:600}#strip svg{width:30px;height:30px;margin:3px auto 1px}
 #strip strong{font-size:17px;color:var(--hot)}#strip span:not(.vh){font-size:14px;color:var(--cold)}:root:not([data-t=dark]) #strip span:not(.vh){color:#3a5fb0}
 #strip small{display:block;font-size:13px;color:var(--soft)}#strip small.w{color:var(--mm);font-weight:600}
-#span{display:flex;justify-content:flex-end;align-items:center;gap:2px;margin-bottom:12px;color:var(--soft);font-size:15px}#span::before{content:"Ver";margin-right:6px}#span button{min-height:40px;padding:0 13px;border:0;border-radius:20px;background:none}#span button[aria-pressed=true]{background:var(--as);color:var(--ai);font-weight:600}
+#span{display:flex;justify-content:flex-end;align-items:center;gap:2px;margin-bottom:12px;color:var(--soft);font-size:15px}#span::before{content:"Ver";margin-right:6px}#span::after{content:"días";margin-left:4px}#span button{min-height:44px;min-width:46px;padding:0;font-size:17px;border:0;border-radius:20px;background:none}#span button[aria-pressed=true]{background:var(--as);color:var(--ai);font-weight:600}
 .multi{display:block}.multi button{display:grid;grid-template-columns:1fr auto 5.2em;align-items:baseline;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
-.multi button b{font-size:30px;letter-spacing:-.03em;text-align:right}.multi button b{color:var(--hot)}.multi button b:last-child{color:var(--rain)}
+.multi button b{font-size:30px;letter-spacing:-.03em;text-align:right}.five button{padding:3px 0;min-height:40px;gap:10px}.five button b{font-size:21px;letter-spacing:-.01em}.multi button b{color:var(--hot);font-variant-numeric:tabular-nums}.multi button b:last-child{color:var(--rain)}
 #wtxt div{font-size:16px;font-weight:400;padding:2px 0}#wtxt div b{font-weight:600}
 #dname{font-size:24px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
@@ -184,7 +184,7 @@ let places=[],place=null,days=7,series=[],cur=null,run=0,t0=0;
 let on=new Set(MODELS.map(m=>m[0])); // modelos elegidos: valen para todas las pestañas
 let tab="d",theme="light",stamp={},H=[],HA=[],SA=[],bad=[],TL=[],di=0,sp=1,wv="b",cmp=-1,hr=new Date().getHours();
 const LIM0={wmin:3,wmax:12,wtop:18,gtop:25,dmin:2,dmax:8,dtop:10,dry:2};let LIM={...LIM0};
-try{const s=JSON.parse(localStorage.getItem("lluvia"));if(s){place=s.place||null;places=s.places||(place?[place]:[]);days=s.days||7;if(s.v==2){tab=s.tab;theme=s.theme;LIM={...LIM0,...s.lim};sp=[1,2,3].includes(s.sp)?s.sp:1;wv=s.wv=="l"?"l":"b";if(Array.isArray(s.on)){const o=MODELS.map(m=>m[0]).filter(x=>s.on.includes(x));if(o.length)on=new Set(o)}}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("lluvia"));if(s){place=s.place||null;places=s.places||(place?[place]:[]);days=s.days||7;if(s.v==2){tab=s.tab;theme=s.theme;LIM={...LIM0,...s.lim};sp=[1,2,3,5].includes(s.sp)?s.sp:1;wv=s.wv=="l"?"l":"b";if(Array.isArray(s.on)){const o=MODELS.map(m=>m[0]).filter(x=>s.on.includes(x));if(o.length)on=new Set(o)}}}}catch(e){}
 // Un link con #lugares=Nombre,lat,lon;Otro,lat,lon los carga una vez. Esa parte del link no viaja al servidor.
 {const m=location.hash.match(/^#lugares=(.+)/);if(m){
   try{const add=decodeURIComponent(m[1]).split(";").map(x=>x.split(",")).filter(x=>x.length==3&&x[0].trim()&&Math.abs(+x[1])<=90&&Math.abs(+x[2])<=180).map(x=>[x[0].trim().slice(0,40),+x[1],+x[2]]);
@@ -352,7 +352,7 @@ function strip(){
 function controls(){
   const mk=(txt,on,fn)=>{const b=document.createElement("button");b.textContent=txt;b.setAttribute("aria-pressed",on);b.onclick=fn;return b};
   strip();
-  $("span").replaceChildren(...[1,2,3].map(n=>mk(n==1?"1 día":n+" días",n==sp,()=>{sp=n;hr%=24;save();controls();drawDay()})));
+  $("span").replaceChildren(...[1,2,3,5].map(n=>{const b=mk(n,n==sp,()=>{sp=n;hr%=24;save();controls();drawDay()});b.setAttribute("aria-label",n==1?"1 día":n+" días");return b}));
   const sb=mk("",fopen,()=>{fopen=!fopen;$("found").replaceChildren();controls();$("f").hidden=!fopen;if(fopen)$("q").focus()});sb.setAttribute("aria-label","Buscar otro lugar");
   sb.innerHTML='<svg viewBox="0 0 20 20" style="width:20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>';
   $("places").replaceChildren(sb,...places.map(p=>mk(p[0],p[0]==place[0],()=>{place=p;load()})));
@@ -532,7 +532,7 @@ const LC=["--ok","--mid","--no"],LN=["Buena","Regular","No aplicar"];
 const runs=(a,l)=>{const o=[];a.forEach(([h,v])=>{if(v!==l)return;const z=o[o.length-1];z&&z[1]==h?z[1]=h+1:o.push([h,h+1])});return o};
 const join=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
 // Marcas de hora y, con varios días, la separación y el nombre de cada uno.
-const ticks=(X,y,top,d0)=>{let o="";const N=24*sp,st=sp==1?3:6;
+const ticks=(X,y,top,d0)=>{let o="";const N=24*sp,st=sp==1?3:sp==5?12:6;
   for(let h=0;h<=N;h+=st)o+=`<text x="${X(h)}" y="${y}" text-anchor="middle" font-size="12" fill="var(--soft)">${h==N?24:h%24}</text>`;
   if(sp>1)for(let d=0;d<sp;d++)o+=(d?`<line x1="${X(d*24)}" x2="${X(d*24)}" y1="${top-16}" y2="${y-14}" stroke="var(--day)" stroke-width="1.5"/>`:"")+`<text x="${X(d*24+12)}" y="${top-6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${fmt(H[0].d.time[0]+(d0+d)*DAY+43200,{weekday:"short",day:"numeric"}).replace(/[.,]/g,"")}</text>`;
   return o};
@@ -543,7 +543,7 @@ function drawWin(d0){
     return!L.some(x=>x[1]!=null)?(L.length?"Ningún modelo llega a este día":"Ya terminó"):ok?"Buena "+ok:mid?"Sin horas buenas. Regular "+mid:d0+k==0?"No hay ventana en lo que queda de hoy":"No hay ventana este día"};
   const cap=t=>t[0].toUpperCase()+t.slice(1);
   $("wtxt").innerHTML=sp==1?txt(0):Array.from({length:sp},(_,k)=>`<div><b>${cap(dayName(d0+k))}:</b> ${txt(k)}</div>`).join("");
-  const e=$("ws"),W=Math.max(300,e.clientWidth||356),top=sp>1?22:0,X=h=>HL+h/N*(W-HL-HR),w=X(1)-X(0),g=sp==1?1:.4;let o=`<rect x="${X(hr)-1}" y="${top}" width="${w+2}" height="62" rx="${sp==1?4:2}" fill="var(--day)" opacity=".6"/>`;
+  const e=$("ws"),W=Math.max(300,e.clientWidth||356),top=sp>1?22:0,X=h=>HL+h/N*(W-HL-HR),w=X(1)-X(0),g=sp==1?1:sp==5?.2:.4;let o=`<rect x="${X(hr)-1}" y="${top}" width="${w+2}" height="62" rx="${sp==1?4:2}" fill="var(--day)" opacity=".6"/>`;
   const LH=[44,28,14];
   if(wv=="b"){day.forEach((d,h)=>{if(d.lvl==null)return;const k=LH[d.lvl];o+=`<rect x="${X(h)+g}" y="${top+52-k}" width="${w-2*g}" height="${k}" rx="${sp==1?2:1}" fill="var(${LC[d.lvl]})" ${h<from?'opacity=".35"':""}/>`});}
   else{
@@ -647,9 +647,9 @@ function drawDay(){
   const nm=fmt(start+43200,{weekday:"long",day:"numeric",month:"long"}).replace(",","");$("dname").textContent=sp>1?`Del ${dayName(d0,1)} al ${fmt(start+(sp-1)*DAY+43200,{weekday:"long",day:"numeric",month:"long"}).replace(",","")}`:(d0==0?"Hoy, ":d0==1?"Mañana, ":"")+(d0<2?nm:nm[0].toUpperCase()+nm.slice(1));
   const rg=(a,f,u)=>a.length>1?`entre ${f(mn(a))} y ${f(mx(a))}${u}`:"un solo modelo",wet=ra.filter(v=>v>=1).length;
   const solo=on.size==1?"Según "+H[0].name:"Un solo modelo llega a este día";
-  $("big").className=sp>1?"multi":"big";
+  $("big").className=sp>1?"multi"+(sp==5?" five":""):"big";
   if(sp>1){$("big").replaceChildren(...Array.from({length:sp},(_,k)=>{const q=(v,f)=>wmed(fullOf(V,v,f,k*24,k*24+24)),a=q("temperature_2m",mx),b=q("temperature_2m",mn),c=wmed(fullOf(V,"precipitation",sum,k==0&&today?nowH:k*24,k*24+24)),e=document.createElement("button"),n=dayName(d0+k);
-    e.innerHTML=`<span>${n[0].toUpperCase()+n.slice(1)}${k==0&&today?"<small style='display:block;font-size:13px;color:var(--soft)'>lluvia en lo que queda de hoy</small>":""}</span><b>${a==null?"s/d":n0(a)+"°"} <span style="color:var(--cold)">${b==null?"":n0(b)+"°"}</span></b><b>${c==null?"s/d":n1(c)+"<small style='font-size:.5em'> mm</small>"}</b>`;
+    e.innerHTML=`<span>${n[0].toUpperCase()+n.slice(1)}${k==0&&today?"<small style='display:block;font-size:13px;color:var(--soft)'>lluvia: lo que queda</small>":""}</span><b>${a==null?"s/d":n0(a)+"°"} <span style="color:var(--cold)">${b==null?"":n0(b)+"°"}</span></b><b>${c==null?"s/d":n1(c)+"<small style='font-size:.5em'> mm</small>"}</b>`;
     e.onclick=()=>{di=d0+k;sp=1;hr%=24;save();controls();drawDay()};return e}))}
   else $("big").innerHTML=`<div style="--c:var(--hot)"><b>${tx.length?n0(wmed(tx))+"°":"s/d"} <span>${ti.length?n0(wmed(ti))+"°":""}</span></b><p>${tx.length>1?`Máxima ${rg(tx,n0,"°")}<br>Mínima ${rg(ti,n0,"°")}`:tx.length?solo:"Sin datos para este día"}</p></div><div style="--c:var(--rain)"><b>${ra.length?n1(wmed(ra))+"<small>mm</small>":"s/d"}</b><p>${!ra.length?"Sin datos para este día":mx(ra)<.05?(ra.length<2?"Sin lluvia":"Ningún modelo da lluvia")+(today?" en lo que queda de hoy":""):(today?"En lo que queda de hoy:<br>":"")+(ra.length<2?solo:`${wet} de ${ra.length} modelos dan 1 mm o más<br>Van de ${n1(mn(ra))} a ${n1(mx(ra))} mm`)}</p></div>`;
   const all=[];for(let h=0;h<N;h++)all.push(...wdir(V.wind_speed_10m.map(a=>a[h]),V.wind_direction_10m.map(a=>a[h])));
@@ -675,7 +675,7 @@ function drawDay(){
     o+=ticks(X,Ht-bot+17,top,d0);
     if(c.dt)for(const v of[LIM.dmin,LIM.dmax])if(v<=hi)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ok)" stroke-width="2"/>`;
     if(c.rain){
-      const w=X(1)-X(0),g=sp==1?1:.4;o+=`<rect x="${X(hr)}" y="${top}" width="${w}" height="${Ht-top-bot}" fill="var(--day)" opacity=".45"/>`;
+      const w=X(1)-X(0),g=sp==1?1:sp==5?.2:.4;o+=`<rect x="${X(hr)}" y="${top}" width="${w}" height="${Ht-top-bot}" fill="var(--day)" opacity=".45"/>`;
       for(let h=0;h<N;h++){const a=S.map(x=>x[h]).filter(v=>v!=null);if(!a.length)continue;const m=wavg(S.map(x=>x[h])),x=mx(a);
         o+=`<rect x="${X(h)+g}" y="${Y(x)}" width="${w-2*g}" height="${Y(0)-Y(x)}" fill="var(--rain)" opacity=".28"/><rect x="${X(h)+g}" y="${Y(m)}" width="${w-2*g}" height="${Y(0)-Y(m)}" fill="var(--rain)"/>`;
         if(h==hr)$("hv"+ci).textContent=n1(m)+c.u}
@@ -689,7 +689,7 @@ function drawDay(){
       if(M[hr]!=null){o+=`<circle cx="${X(hr)}" cy="${Y(M[hr])}" r="6" fill="var(${c.c})" stroke="var(--bg)" stroke-width="2"/>`;$("hv"+ci).textContent=c.f(M[hr])+c.u;if(c.dew&&DW[hr]!=null)$("hv"+ci).insertAdjacentHTML("beforeend",`<small style="color:var(--rain)">rocío ${n0(DW[hr])}°</small>`)}
       if(c.wind)for(let h=0;h<=N;h++){const a=vdir(wdir(V.wind_speed_10m.map(x=>x[h]),V.wind_direction_10m.map(x=>x[h])));if(a==null)continue;
         if(h==hr)$("hv"+ci).textContent+=" del "+comp(a);
-        if(h%(3*sp)==0)o+=`<path transform="translate(${X(h)} ${Ht-13}) rotate(${a+180})" d="M0 8V-7M-4.5-2.5L0-7.5L4.5-2.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>`}
+        if(h%(sp==5?12:3*sp)==0)o+=`<path transform="translate(${X(h)} ${Ht-13}) rotate(${a+180})" d="M0 8V-7M-4.5-2.5L0-7.5L4.5-2.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>`}
     }
     e.innerHTML=o;if(R2)$("hv"+ci).insertAdjacentHTML("beforeend",R2);
   });
