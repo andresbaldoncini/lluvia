@@ -38,6 +38,9 @@ header>*{max-width:900px;margin-inline:auto}
 .scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 14px}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex:none}
 #places button{background:none;border-color:transparent;color:var(--topink)}
 #places button[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:#173a54;font-weight:600}
+.ptop{display:flex;align-items:center}#places{flex:1;min-width:0}
+#share{flex:none;width:48px;padding:0;margin-right:6px;background:none;border-color:transparent;color:#fff}#share svg{width:23px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#sd button{display:block;width:100%;min-height:56px;margin-top:10px;padding:8px 14px;text-align:left;font-weight:600}#sd button small{display:block;font-weight:400;color:var(--soft);font-size:14px}#sd #sx{min-height:44px;text-align:center;border-color:transparent;background:none}#smsg{margin:12px 0 0;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 #f{padding:10px 14px 0;margin-bottom:0}
 #found{padding:0 14px;color:#fff;font-size:15px}#found button{display:block;width:100%;margin-top:8px;text-align:left;background:none;color:#fff;border-color:var(--topink)}#found p{margin:10px 0 0}
 #empty{color:#fff;margin:0 auto;padding:12px 14px 22px}
@@ -55,8 +58,8 @@ body{padding-bottom:64px}
 #mb{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--top);color:#fff;padding:7px 14px calc(8px + env(safe-area-inset-bottom))}
 #mb.f{background:#ffc93c;color:#2a1e00}#mdots{display:flex;gap:4px}#mdots i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.4)}#mb.f #mdots i{box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 #mtxt{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mbtn{margin-left:auto;flex:none;border:0;border-radius:22px;background:#fff;color:#173a54;font-weight:600}#mb.f #mbtn{background:#2a1e00;color:#fff}
-#md{width:100%;max-width:520px;max-height:92vh;overflow:auto;margin:auto auto 0;border:0;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}#md::backdrop{background:rgba(10,20,30,.55)}
-#md form{display:block;margin:0}#md h2{font-size:20px;margin:0 0 10px}.mq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mq button{border-radius:22px}
+#md,#sd{width:100%;max-width:520px;max-height:92vh;overflow:auto;margin:auto auto 0;border:0;border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink)}#md::backdrop,#sd::backdrop{background:rgba(10,20,30,.55)}
+#md form,#sd form{display:block;margin:0}#md h2,#sd h2{font-size:20px;margin:0 0 10px}.mq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.mq button{border-radius:22px}
 #ml label{display:flex;align-items:center;gap:11px;min-height:44px;border-top:1px solid var(--line)}#ml i{width:13px;height:13px;border-radius:50%;flex:none}#ml input{flex:none;margin:0 0 0 auto;width:24px;height:24px;min-height:0;padding:0;accent-color:#1f7a4d}#ml small{color:var(--soft)}
 #mok{width:100%;background:var(--on);color:#fff;border-color:var(--on);font-weight:600}#mok:disabled{opacity:.45}
 /* Primer ingreso */
@@ -121,7 +124,7 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 </head>
 <body>
 <header><h1 class="vh" id="h"></h1>
-<div class="scroll" id="places"></div>
+<div class="ptop"><div class="scroll" id="places"></div><button id="share" type="button" aria-label="Compartir" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div>
 <section id="land" hidden>
 <p class="lb"><span id="ldots" aria-hidden="true"></span>Diez Pronósticos</p>
 <h2>Dejá de consultar el clima como tu suegra.</h2>
@@ -195,6 +198,10 @@ details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{p
 <div class="mq"><button type="button" data-q="">Todos</button><button type="button" data-q="gfs">Solo GFS</button><button type="button" data-q="ecmwf">Solo ECMWF</button></div>
 <div id="ml"></div><p class="hint">Vale para todas las pestañas. ECMWF tiene tres modelos: si elegís más de uno, juntos pesan como uno.</p>
 <button id="mok" type="button"></button></form></dialog>
+<dialog id="sd" aria-labelledby="sh"><form method="dialog"><h2 id="sh">Compartir</h2>
+<button id="s1" type="button"></button>
+<button id="s0" type="button">Solo la página<small>Sin mostrar tus lugares</small></button>
+<p id="smsg" role="status" hidden></p><button id="sx">Cancelar</button></form></dialog>
 <script>
 const MODELS=[
 ["ecmwf_ifs","ECMWF 9 km","var(--ecm)"],["ecmwf_ifs025","ECMWF 25 km","#4a7dff"],
@@ -212,7 +219,9 @@ try{const s=JSON.parse(localStorage.getItem("lluvia"));if(s){place=s.place||null
 // Un link con #lugares=Nombre,lat,lon;Otro,lat,lon los carga una vez. Esa parte del link no viaja al servidor.
 {const m=location.hash.match(/^#lugares=(.+)/);if(m){
   try{const add=decodeURIComponent(m[1]).split(";").map(x=>x.split(",")).filter(x=>x.length==3&&x[0].trim()&&Math.abs(+x[1])<=90&&Math.abs(+x[2])<=180).map(x=>[x[0].trim().slice(0,40),+x[1],+x[2]]);
-    if(add.length){places=[...add,...places.filter(p=>!add.some(a=>a[0]==p[0]||a[1]==p[1]&&a[2]==p[2]))];place=add.find(a=>place&&a[0]==place[0])||place||add[0]}}catch(e){}
+    // Un solo lugar es alguien que compartió el suyo: se abre directo, sin pisar uno propio con el mismo nombre.
+    if(add.length==1){const a=add[0];place=places.find(p=>p[1]==a[1]&&p[2]==a[2]);if(!place){while(places.some(p=>p[0]==a[0]))a[0]+=" (otra)";places=[a,...places];place=a}}
+    else if(add.length){places=[...add,...places.filter(p=>!add.some(a=>a[0]==p[0]||a[1]==p[1]&&a[2]==p[2]))];place=add.find(a=>place&&a[0]==place[0])||place||add[0]}}catch(e){}
   history.replaceState(null,"",location.pathname+location.search)}}
 const save=()=>{try{localStorage.setItem("lluvia",JSON.stringify({v:2,places,place,days,tab,theme,lim:LIM,sp,wv,on:[...on]}))}catch(e){}};
 const fmt=(t,o)=>new Intl.DateTimeFormat("es-AR",{timeZone:TZ,...o}).format(t*1000);
@@ -395,10 +404,20 @@ function controls(){
   const sb=mk("",fopen,()=>{fopen=!fopen;$("found").replaceChildren();controls();$("f").hidden=!fopen;if(fopen)$("q").focus()});sb.setAttribute("aria-label","Buscar otro lugar");
   sb.innerHTML='<svg viewBox="0 0 20 20" style="width:20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>';
   $("places").replaceChildren(sb,...places.map(p=>mk(p[0],p[0]==place[0],()=>{place=p;load()})));
-  $("places").hidden=!places.length;$("edit").hidden=!fopen||!place;$("drop").textContent=place?"Quitar "+place[0]:"";
+  $("places").hidden=$("share").hidden=!places.length;$("edit").hidden=!fopen||!place;$("drop").textContent=place?"Quitar "+place[0]:"";
   const sel=$("places").querySelector(".scroll>button[aria-pressed=true]:not([aria-label])");if(sel)$("places").scrollLeft=Math.max(0,sel.offsetLeft-$("places").offsetLeft-60);
   $("days").replaceChildren(...[3,7,10,15].map(d=>mk(d+" días",d==days,()=>{days=d;cur=null;save();controls();draw()})));
 }
+// Compartir: el lugar va después del #, así que no llega al servidor. Se comparte solo el que está abierto y solo si se elige.
+const HOME=location.origin+location.pathname;
+async function share(p){
+  const url=HOME+(p?"#lugares="+encodeURIComponent([p[0].replace(/[,;]+/g," "),p[1],p[2]].join(",")):""),text=p?`Pronóstico para ${p[0]}, comparando diez modelos`:"Diez Pronósticos: el clima comparando diez modelos";
+  if(navigator.share)try{await navigator.share({title:"Diez Pronósticos",text,url});return $("sd").close()}catch(e){if(e.name=="AbortError")return}
+  $("smsg").hidden=false;$("sx").textContent="Listo";
+  try{await navigator.clipboard.writeText(url);$("smsg").textContent="Link copiado. Pegalo donde quieras."}catch(e){$("smsg").textContent="Copiá este link: "+url}
+}
+$("share").onclick=()=>{const b=$("s1"),m=document.createElement("small");m.textContent="Quien lo abra ve la ubicación de este lugar";b.textContent="Con "+place[0];b.append(m);$("smsg").hidden=true;$("sx").textContent="Cancelar";$("sd").showModal()};
+$("s1").onclick=()=>share(place);$("s0").onclick=()=>share();$("sd").onclick=e=>{if(e.target==$("sd"))$("sd").close()};
 // Pide un nombre corto para unas coordenadas o para cambiar el de un lugar ya guardado.
 const askName=(txt,val,ok)=>{const f=document.createElement("form"),l=document.createElement("label"),i=document.createElement("input"),b=document.createElement("button");
   l.textContent=txt;l.htmlFor=i.id="nm";i.maxLength=30;i.value=val;i.placeholder="Por ejemplo, Lote norte";b.textContent="Guardar";f.append(l,i,b);
