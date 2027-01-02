@@ -105,7 +105,7 @@ details.inv{margin:26px 0 0;padding:0}.inv>summary{padding:13px}.inv>summary sma
 .ir{margin:10px 0 0}.ir p{margin:0 0 5px;font-size:16px}.inv svg[data-k]{height:44px}#iwhy{margin-top:10px;margin-bottom:12px;font-size:15px}details .tx{padding:0 13px 6px;font-size:14px}details .tx p{margin:0 0 9px}
 .key{display:flex;gap:14px;font-size:13px;color:var(--soft);margin:6px 0 0}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 details{margin:12px 0 0;border:1px solid var(--line);border-radius:8px}summary{padding:11px 13px;cursor:pointer}
-.lim{padding:0 13px 13px}.lim label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}.lim input{flex:none;width:76px;text-align:right}.lim button{margin-top:8px}
+.lim{padding:0 13px 13px}.lim label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}.lim input{flex:none;width:76px;text-align:right}.lim input[type=checkbox]{width:24px;height:24px;min-height:0;margin:10px 0;padding:0;accent-color:var(--ok)}.lim input:disabled{opacity:.4}.lim button{margin-top:8px}
 .cmp{display:flex;align-items:center;gap:10px;margin:0 0 16px}select{font:inherit;min-height:44px;flex:1;min-width:0;border:1px solid var(--ctlb);border-radius:8px;background:var(--ctl);color:inherit;padding:0 10px}
 #ctxt{margin:-6px 0 18px;font-weight:600}.hc h3 b small{font-size:14px;font-weight:400;color:var(--soft);display:block;text-align:right}
 .sheet{position:relative;overflow-x:auto;margin:0 -14px;-webkit-overflow-scrolling:touch}.sheet table{width:auto;border-collapse:separate;border-spacing:0;font-size:15px}
@@ -214,7 +214,7 @@ const $=id=>document.getElementById(id),TZ="America/Argentina/Cordoba",DAY=86400
 let places=[],place=null,days=7,series=[],cur=null,run=0,t0=0;
 let on=new Set(MODELS.map(m=>m[0])); // modelos elegidos: valen para todas las pestañas
 let tab="d",theme="light",stamp={},H=[],HA=[],SA=[],bad=[],TL=[],di=0,sp=1,wv="b",cmp=-1,hr=new Date().getHours();
-const LIM0={wmin:3,wmax:12,wtop:18,gtop:25,dmin:2,dmax:8,dtop:10,dry:2};let LIM={...LIM0};
+const LIM0={wmin:3,wmax:12,wtop:18,gtop:25,dmin:2,dmax:8,dtop:10,dry:2,nodl:false};let LIM={...LIM0};
 try{const s=JSON.parse(localStorage.getItem("lluvia"));if(s){place=s.place||null;places=s.places||(place?[place]:[]);days=s.days||7;if(s.v==2){tab=s.tab;theme=s.theme;LIM={...LIM0,...s.lim};sp=[1,2,3,5].includes(s.sp)?s.sp:1;wv=s.wv=="l"?"l":"b";if(Array.isArray(s.on)){const o=MODELS.map(m=>m[0]).filter(x=>s.on.includes(x));if(o.length)on=new Set(o)}}}}catch(e){}
 // Un link con #lugares=Nombre,lat,lon;Otro,lat,lon los carga una vez. Esa parte del link no viaja al servidor.
 {const m=location.hash.match(/^#lugares=(.+)/);if(m){
@@ -569,12 +569,13 @@ function rocio(i){const o=TL[i];if(!o||o.sp==null||o.W==null)return false;
   return o.sp<2&&o.W<=10&&(h<noon-n+3||h>noon+n)}
 // Una entrada por hora para los 15 días: medianas, lluvia y nivel de la ventana (0 buena, 1 regular, 2 no).
 const rnd=(v,k=1)=>v==null?null:Math.round(v*k)/k; // se compara el mismo número que se muestra
+const dtBajo=v=>!LIM.nodl&&v<LIM.dmin; // con el tilde puesto, el Delta T bajo no cuenta
 function nivel(o){
   o.lvl=null;o.why=[];if(o.T==null||o.W==null||o.DT==null)return o;
   const add=(l,t)=>{o.lvl=Math.max(o.lvl,l);o.why.push([l,t])};o.lvl=0;
   if(o.W>LIM.wtop)add(2,`viento ${n0(o.W)} km/h`);else if(o.W>LIM.wmax)add(1,`viento ${n0(o.W)} km/h`);else if(o.W<LIM.wmin)add(1,`poco viento, ${n0(o.W)} km/h`);
   if(o.G!=null&&o.G>LIM.gtop)add(2,`ráfagas de ${n0(o.G)} km/h`);
-  if(o.DT>LIM.dtop)add(2,`Delta T ${d1(o.DT)}`);else if(o.DT>LIM.dmax)add(1,`Delta T ${d1(o.DT)}`);else if(o.DT<LIM.dmin)add(1,`Delta T bajo, ${d1(o.DT)}`);
+  if(o.DT>LIM.dtop)add(2,`Delta T ${d1(o.DT)}`);else if(o.DT>LIM.dmax)add(1,`Delta T ${d1(o.DT)}`);else if(dtBajo(o.DT))add(1,`Delta T bajo, ${d1(o.DT)}`);
   if(o.wet>=.2)add(o.wet>=.5?2:1,`${on.size==1?"lluvia":Math.round(o.wet*100)+"% de los modelos da lluvia"} ${LIM.dry?`hasta ${LIM.dry} h después`:"en esa hora"}`);
   return o;
 }
@@ -651,10 +652,10 @@ function drawInv(d0){
 {const go=ev=>{const v=ev.target.closest("svg[data-k]");if(!v)return;const q=v.getBoundingClientRect(),h=+v.dataset.k*24+Math.max(0,Math.min(23,Math.floor((ev.clientX-q.left-HL)/(q.width-HL-HR)*24)));if(h!=hr){hr=h;drawDay()}};$("irows").addEventListener("click",go)}
 $("inv").ontoggle=e=>{if(e.target==$("inv")&&$("inv").open&&H.length)drawDay()};
 $("ib").onclick=()=>{const n=$("inote");n.hidden=!n.hidden;$("ib").setAttribute("aria-expanded",!n.hidden)};
-$("lim").innerHTML=[["wmin","Viento mínimo, km/h"],["wmax","Viento ideal hasta, km/h"],["wtop","Viento tope, km/h"],["gtop","Ráfaga tope, km/h"],["dmin","Delta T mínimo"],["dmax","Delta T ideal hasta"],["dtop","Delta T tope"],["dry","Horas sin lluvia después"]].map(([k,t])=>`<label>${t}<input type="number" inputmode="decimal" min="0" max="${k=="dry"?24:99}" step="${k=="dry"?1:"any"}" data-k="${k}"></label>`).join("")+`<button type="button" id="lim0">Volver a los valores iniciales</button><p class="hint">Entre el ideal y el tope sale regular; pasado el tope, no aplicar. Los modelos dan el viento a 10 m de altura: a la altura del dron suele ser menor.</p>`;
-const limFill=()=>$("lim").querySelectorAll("input").forEach(i=>i.value=LIM[i.dataset.k]);limFill();
+$("lim").innerHTML=[["wmin","Viento mínimo, km/h"],["wmax","Viento ideal hasta, km/h"],["wtop","Viento tope, km/h"],["gtop","Ráfaga tope, km/h"],["dmin","Delta T mínimo"],["dmax","Delta T ideal hasta"],["dtop","Delta T tope"],["dry","Horas sin lluvia después"]].map(([k,t])=>`<label>${t}<input type="number" inputmode="decimal" min="0" max="${k=="dry"?24:99}" step="${k=="dry"?1:"any"}" data-k="${k}"></label>${k=="dmin"?`<label>No contemplar Delta T bajos<input type="checkbox" id="nodl"></label>`:""}`).join("")+`<button type="button" id="lim0">Volver a los valores iniciales</button><p class="hint">Entre el ideal y el tope sale regular; pasado el tope, no aplicar. Los modelos dan el viento a 10 m de altura: a la altura del dron suele ser menor.</p>`;
+const limFill=()=>{$("lim").querySelectorAll("input[data-k]").forEach(i=>{i.value=LIM[i.dataset.k];if(i.dataset.k=="dmin")i.disabled=LIM.nodl});$("nodl").checked=LIM.nodl};limFill();
 const limSet=()=>{save();buildTL();drawDay()};
-$("lim").onchange=e=>{const k=e.target.dataset.k,v=parseFloat(e.target.value);if(!k)return;if(!(v>=0)){limFill();return}LIM[k]=k=="dry"?Math.min(24,Math.round(v)):v;limFill();limSet()};
+$("lim").onchange=e=>{if(e.target.id=="nodl"){LIM.nodl=e.target.checked;limFill();limSet();return}const k=e.target.dataset.k,v=parseFloat(e.target.value);if(!k)return;if(!(v>=0)){limFill();return}LIM[k]=k=="dry"?Math.min(24,Math.round(v)):v;limFill();limSet()};
 $("lim0").onclick=()=>{LIM={...LIM0};limFill();limSet()};
 {const e=$("ws"),go=ev=>{const r=e.getBoundingClientRect(),h=Math.max(0,Math.min(24*sp-1,Math.floor((ev.clientX-r.left-HL)/(r.width-HL-HR)*24*sp)));if(h!=hr){hr=h;drawDay()}};
  e.addEventListener("pointerdown",go);e.addEventListener("pointermove",ev=>{if(ev.pointerType=="mouse"||ev.buttons)go(ev)})}
@@ -687,7 +688,7 @@ function drawSheet(){
    +row("Dirección",c=>cell(c,c.o.A==null?"–":`<span class="vh">del ${comp(c.o.A)}</span><svg viewBox="-10 -10 20 20" aria-hidden="true"><path transform="rotate(${c.o.A+180})" d="M0 8V-7M-4.5-2.5L0-7.5L4.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`))
    +grad("Humedad %",c=>c.o.R,v=>wg(WG.h,v),n0)
    +row("Ventana",c=>cell(c,c.lvl==null?"":`<span class="vh">${LN[c.lvl]}</span><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="0" y="${22-[20,13,6][c.lvl]}" width="20" height="${[20,13,6][c.lvl]}" rx="3" fill="var(${LC[c.lvl]})"/></svg>`))
-   +row("Delta T",c=>cell(c,c.o.DT==null?"–":d1(c.o.DT),tint(c.o.DT!=null&&(c.o.DT>LIM.dmax||c.o.DT<LIM.dmin),c.o.DT>LIM.dtop?"--no":"--mid")))+"</tbody></table>";
+   +row("Delta T",c=>cell(c,c.o.DT==null?"–":d1(c.o.DT),tint(c.o.DT!=null&&(c.o.DT>LIM.dmax||dtBajo(c.o.DT)),c.o.DT>LIM.dtop?"--no":"--mid")))+"</tbody></table>";
   $("shint").textContent="Deslizá hacia el costado para ver más días. Tocá una columna para abrir ese día a esa hora. La lluvia es la suma de las 3 horas; la ráfaga, la más fuerte, y la ventana, la peor. "+(one?"Todo sale de "+name+".":"Son medianas de los modelos elegidos; la lluvia es el promedio.");
 }
 $("sheet").onclick=e=>{const c=e.target.closest("[data-i]");if(!c)return;di=Math.floor(c.dataset.i/24);hr=c.dataset.i%24;tab="d";show();scrollTo(0,0);$("strip").children[di].scrollIntoView({block:"nearest",inline:"center"})};
@@ -734,7 +735,8 @@ function drawDay(){
     if(c.dew)for(const[a,b]of runs(Array.from({length:N},(_,h)=>[h,rocio(d0*24+h)]),true))o+=`<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="${Ht-top-bot}" fill="var(--rain)" opacity=".2"/>`;
     for(let v=lo;v<=hi+1e-9;v+=st)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${HL-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${String(v).replace(".",",")}</text>`;
     o+=ticks(X,Ht-bot+17,top,d0);
-    if(c.dt)for(const v of[LIM.dmin,LIM.dmax])if(v<=hi)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ok)" stroke-width="2"/>`;
+    if(c.dt)$("hs"+ci).parentNode.querySelector(".hint").textContent=LIM.nodl?"Debajo de la línea verde está tu rango ideal.":c.note;
+    if(c.dt)for(const v of LIM.nodl?[LIM.dmax]:[LIM.dmin,LIM.dmax])if(v<=hi)o+=`<line x1="${HL}" x2="${W-HR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ok)" stroke-width="2"/>`;
     if(c.rain){
       const w=X(1)-X(0),g=sp==1?1:sp==5?.2:.4;o+=`<rect x="${X(hr)}" y="${top}" width="${w}" height="${Ht-top-bot}" fill="var(--day)" opacity=".45"/>`;
       for(let h=0;h<N;h++){const a=S.map(x=>x[h]).filter(v=>v!=null);if(!a.length)continue;const m=wavg(S.map(x=>x[h])),x=mx(a);
