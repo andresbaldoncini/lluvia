@@ -214,7 +214,7 @@ const $=id=>document.getElementById(id),TZ="America/Argentina/Cordoba",DAY=86400
 let places=[],place=null,days=7,series=[],cur=null,run=0,t0=0;
 let on=new Set(MODELS.map(m=>m[0])); // modelos elegidos: valen para todas las pestañas
 let tab="d",theme="light",stamp={},H=[],HA=[],SA=[],bad=[],TL=[],di=0,sp=1,wv="b",cmp=-1,hr=new Date().getHours();
-const LIM0={wmin:3,wmax:12,wtop:18,gtop:25,dmin:2,dmax:8,dtop:10,dry:2,nodl:false};let LIM={...LIM0};
+const LIM0={wmin:3,wmax:12,wtop:18,gtop:25,dmin:2,dmax:8,dtop:10,dry:2,nodl:false,norain:false};let LIM={...LIM0};
 try{const s=JSON.parse(localStorage.getItem("lluvia"));if(s){place=s.place||null;places=s.places||(place?[place]:[]);days=s.days||7;if(s.v==2){tab=s.tab;theme=s.theme;LIM={...LIM0,...s.lim};sp=[1,2,3,5].includes(s.sp)?s.sp:1;wv=s.wv=="l"?"l":"b";if(Array.isArray(s.on)){const o=MODELS.map(m=>m[0]).filter(x=>s.on.includes(x));if(o.length)on=new Set(o)}}}}catch(e){}
 // Un link con #lugares=Nombre,lat,lon;Otro,lat,lon los carga una vez. Esa parte del link no viaja al servidor.
 {const m=location.hash.match(/^#lugares=(.+)/);if(m){
@@ -576,7 +576,7 @@ function nivel(o){
   if(o.W>LIM.wtop)add(2,`viento ${n0(o.W)} km/h`);else if(o.W>LIM.wmax)add(1,`viento ${n0(o.W)} km/h`);else if(o.W<LIM.wmin)add(1,`poco viento, ${n0(o.W)} km/h`);
   if(o.G!=null&&o.G>LIM.gtop)add(2,`ráfagas de ${n0(o.G)} km/h`);
   if(o.DT>LIM.dtop)add(2,`Delta T ${d1(o.DT)}`);else if(o.DT>LIM.dmax)add(1,`Delta T ${d1(o.DT)}`);else if(dtBajo(o.DT))add(1,`Delta T bajo, ${d1(o.DT)}`);
-  if(o.wet>=.2)add(o.wet>=.5?2:1,`${on.size==1?"lluvia":Math.round(o.wet*100)+"% de los modelos da lluvia"} ${LIM.dry?`hasta ${LIM.dry} h después`:"en esa hora"}`);
+  if(!LIM.norain&&o.wet>=.2)add(o.wet>=.5?2:1,`${on.size==1?"lluvia":Math.round(o.wet*100)+"% de los modelos da lluvia"} ${LIM.dry?`hasta ${LIM.dry} h después`:"en esa hora"}`);
   return o;
 }
 function buildTL(){
@@ -626,7 +626,7 @@ function drawWin(d0){
   o+=ticks(X,top+75,top,d0);
   e.setAttribute("viewBox",`0 0 ${W} ${top+80}`);e.style.height=top+80+"px";e.innerHTML=o;
   const d=day[hr],v=!d?"":[...d.why].sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join("; ");
-  $("wwhy").innerHTML=!d||d.lvl==null?"":`<b>${cap(hourName(d0))}: ${LN[d.lvl].toLowerCase()}.</b> ${d.lvl?cap(v)+".":`Viento ${n0(d.W)} km/h, ráfagas ${n0(d.G)}, Delta T ${d1(d.DT)}, sin lluvia.`}`;
+  $("wwhy").innerHTML=!d||d.lvl==null?"":`<b>${cap(hourName(d0))}: ${LN[d.lvl].toLowerCase()}.</b> ${d.lvl?cap(v)+".":`Viento ${n0(d.W)} km/h, ráfagas ${n0(d.G)}, Delta T ${d1(d.DT)}${LIM.norain?"":", sin lluvia"}.`}`;
 }
 function drawDew(d0){
   const now=d0==0?new Date().getHours():0,L=Array.from({length:sp},(_,k)=>{const a=Array.from({length:24},(_,h)=>[h,rocio((d0+k)*24+h)]).filter(x=>x[0]+k*24>=now),t=join(runs(a,true).map(x=>`de ${x[0]} a ${x[1]} h`));return t&&(sp>1?`${dayName(d0+k)} `:"")+t}).filter(Boolean);
@@ -652,10 +652,10 @@ function drawInv(d0){
 {const go=ev=>{const v=ev.target.closest("svg[data-k]");if(!v)return;const q=v.getBoundingClientRect(),h=+v.dataset.k*24+Math.max(0,Math.min(23,Math.floor((ev.clientX-q.left-HL)/(q.width-HL-HR)*24)));if(h!=hr){hr=h;drawDay()}};$("irows").addEventListener("click",go)}
 $("inv").ontoggle=e=>{if(e.target==$("inv")&&$("inv").open&&H.length)drawDay()};
 $("ib").onclick=()=>{const n=$("inote");n.hidden=!n.hidden;$("ib").setAttribute("aria-expanded",!n.hidden)};
-$("lim").innerHTML=[["wmin","Viento mínimo, km/h"],["wmax","Viento ideal hasta, km/h"],["wtop","Viento tope, km/h"],["gtop","Ráfaga tope, km/h"],["dmin","Delta T mínimo"],["dmax","Delta T ideal hasta"],["dtop","Delta T tope"],["dry","Horas sin lluvia después"]].map(([k,t])=>`<label>${t}<input type="number" inputmode="decimal" min="0" max="${k=="dry"?24:99}" step="${k=="dry"?1:"any"}" data-k="${k}"></label>${k=="dmin"?`<label>No contemplar Delta T bajos<input type="checkbox" id="nodl"></label>`:""}`).join("")+`<button type="button" id="lim0">Volver a los valores iniciales</button><p class="hint">Entre el ideal y el tope sale regular; pasado el tope, no aplicar. Los modelos dan el viento a 10 m de altura: a la altura del dron suele ser menor.</p>`;
-const limFill=()=>{$("lim").querySelectorAll("input[data-k]").forEach(i=>{i.value=LIM[i.dataset.k];if(i.dataset.k=="dmin")i.disabled=LIM.nodl});$("nodl").checked=LIM.nodl};limFill();
+$("lim").innerHTML=[["wmin","Viento mínimo, km/h"],["wmax","Viento ideal hasta, km/h"],["wtop","Viento tope, km/h"],["gtop","Ráfaga tope, km/h"],["dmin","Delta T mínimo"],["dmax","Delta T ideal hasta"],["dtop","Delta T tope"],["dry","Tiempo sin lluvia después, horas"]].map(([k,t])=>`<label>${t}<input type="number" inputmode="decimal" min="0" max="${k=="dry"?24:99}" step="${k=="dry"?1:"any"}" data-k="${k}"></label>${k=="dmin"?`<label>Ignorar Delta T bajo<input type="checkbox" id="nodl"></label>`:k=="dry"?`<label>Ignorar probabilidad de lluvia<input type="checkbox" id="norain"></label>`:""}`).join("")+`<button type="button" id="lim0">Volver a los valores iniciales</button><p class="hint">Entre el ideal y el tope sale regular; pasado el tope, no aplicar. Los modelos dan el viento a 10 m de altura: a la altura del dron suele ser menor.</p>`;
+const limFill=()=>{$("lim").querySelectorAll("input[data-k]").forEach(i=>{i.value=LIM[i.dataset.k];if(i.dataset.k=="dmin")i.disabled=LIM.nodl;if(i.dataset.k=="dry")i.disabled=LIM.norain});for(const k of["nodl","norain"])$(k).checked=LIM[k]};limFill();
 const limSet=()=>{save();buildTL();drawDay()};
-$("lim").onchange=e=>{if(e.target.id=="nodl"){LIM.nodl=e.target.checked;limFill();limSet();return}const k=e.target.dataset.k,v=parseFloat(e.target.value);if(!k)return;if(!(v>=0)){limFill();return}LIM[k]=k=="dry"?Math.min(24,Math.round(v)):v;limFill();limSet()};
+$("lim").onchange=e=>{if(e.target.type=="checkbox"){LIM[e.target.id]=e.target.checked;limFill();limSet();return}const k=e.target.dataset.k,v=parseFloat(e.target.value);if(!k)return;if(!(v>=0)){limFill();return}LIM[k]=k=="dry"?Math.min(24,Math.round(v)):v;limFill();limSet()};
 $("lim0").onclick=()=>{LIM={...LIM0};limFill();limSet()};
 {const e=$("ws"),go=ev=>{const r=e.getBoundingClientRect(),h=Math.max(0,Math.min(24*sp-1,Math.floor((ev.clientX-r.left-HL)/(r.width-HL-HR)*24*sp)));if(h!=hr){hr=h;drawDay()}};
  e.addEventListener("pointerdown",go);e.addEventListener("pointermove",ev=>{if(ev.pointerType=="mouse"||ev.buttons)go(ev)})}
